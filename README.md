@@ -39,7 +39,7 @@ Total search execution time is measured with `time.perf_counter()` and displayed
          │     ├── search_in_excel()
          │     └── search_web_pages()
          └─► Escapes HTML & wraps matches in <mark> via extract_context()
-
+```
 ---
 
 ## 2. Repository Structure
