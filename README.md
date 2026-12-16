@@ -19,9 +19,9 @@ Total search execution time is measured with `time.perf_counter()` and displayed
 
 ## 2. Architecture 
 
-```
+
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
-```
+
 ---
 
 ## 2. Repository Structure
