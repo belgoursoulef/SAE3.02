@@ -20,25 +20,7 @@ Total search execution time is measured with `time.perf_counter()` and displayed
 ## 2. Architecture 
 
 ```
-[ Client Interface ] (Browser: Vanilla JS + Frosted Glass CSS + Three.js WebGL)
-         │
-         ├──► GET  /search?q=...&mode=...&case_sensitive=...&filter=...
-         └──► POST /upload (multipart/form-data)
-         ▼
-[ Flask Server ] (app.py / server.py)
-         │
-         ▼
-[ Core Search Engine ] (search_engine.py)
-         │
-         ├─► Reads all constants & relative paths from config.py
-         ├─► Compiles pattern safely via build_pattern()
-         ├─► Dispatches to single-responsibility parsers:
-         │     ├── search_in_txt()
-         │     ├── search_in_html()
-         │     ├── search_in_pdf()
-         │     ├── search_in_excel()
-         │     └── search_web_pages()
-         └─► Escapes HTML & wraps matches in <mark> via extract_context()
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
 ```
 ---
 
