@@ -1,6 +1,7 @@
 # DocSearch Multi-Format & Live Web Search Engine
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
+[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?style=flat&logo=render&logoColor=white)](https://docsearch-sae302.onrender.com/)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
 
@@ -98,6 +99,7 @@ SAE3.02/
 ---
 
 ## 5. Running & Using the Application
+Directly via https://docsearch-sae302.onrender.com/ 
 
 Start the local Flask server:
 
@@ -120,20 +122,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 6. Cloud Deployment (Render)
-
-This repository includes a [render.yaml](render.yaml) Blueprint and `gunicorn` production WSGI configuration to run directly on **Render**:
-
-* **Option A — 1-Click Blueprint Deploy**: Click the **Deploy to Render** button at the top of this README (or open `https://render.com/deploy?repo=https://github.com/belgoursoulef/SAE3.02`), sign in with GitHub, and click **Apply**.
-* **Option B — Manual Web Service on Render**:
-  * **Repository**: `https://github.com/belgoursoulef/SAE3.02`
-  * **Runtime**: `Python 3`
-  * **Build Command**: `pip install -r requirements.txt && python setup_samples.py`
-  * **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60`
-
----
-
-## 7. Author & License
+## 6. Author & License
 
 Created by **Belgour Aicha Soulef**.
 
