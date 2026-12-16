@@ -1,0 +1,5 @@
+Welcome to DocSearch, an academic multi-format document search engine.
+This application parses TXT, HTML, PDF, and Excel files locally.
+You can test full regex searches as well as case-sensitive matching.
+Python 3 with Flask provides a fast local client-server setup.
+Universite d'Artois computer science project submission.

@@ -1,0 +1,4 @@
+File 42: The answer to the ultimate question of life and computing.
+Testing numeric file names in the document search pipeline.
+Regex example: [0-9]{2} accurately matches double-digit file numbers.
+Search engines must handle arbitrary file naming conventions gracefully.
