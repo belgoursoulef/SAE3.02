@@ -1,4 +1,4 @@
-# DocSearch — Multi-Format & Live Web Search Engine
+# DocSearch Multi-Format & Live Web Search Engine
 
 **Author & Creator:** Belgour Aicha Soulef
 
