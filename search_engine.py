@@ -238,7 +238,9 @@ def fetch_page(url):
             timeout=config.REQUEST_TIMEOUT,
         )
         response.raise_for_status()
-        soup = BeautifulSoup(response.text, config.HTML_PARSER)
+        soup = BeautifulSoup(
+            response.content.decode("utf-8", errors="replace"), config.HTML_PARSER
+        )
         title = soup.title.get_text(strip=True) if soup.title else ""
         return url, title or url, [text for _, text in extract_html_blocks(soup)]
     except Exception:  # unreachable or malformed page
