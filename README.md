@@ -13,11 +13,11 @@
 * **Live Web Search (`WEB`)**: Queries live web pages concurrently using `ddgs`, `ThreadPoolExecutor`, `requests`, and `BeautifulSoup`. Includes an automatic `FALLBACK_URLS` safety net in `config.py` so web search never crashes when offline or rate-limited.
 * **Document Upload & Drag-and-Drop**: Allows adding `.txt`, `.html`, `.pdf`, and `.xlsx` files via the search bar upload button or full-window drag-and-drop. Files are sanitized and routed automatically to their relative directories, becoming immediately searchable.
 
-Total search execution time is measured with `time.perf_counter()` and displayed on the results view (e.g., `About 14 results found in 0.012s`).
+Total search execution time is measured with `time.perf_counter()` and displayed on the results view .
 
 ---
 
-## 2. Client / Server Architecture & Clean Code Principles
+## 2. Architecture 
 
 ```
 [ Client Interface ] (Browser: Vanilla JS + Frosted Glass CSS + Three.js WebGL)
@@ -39,17 +39,10 @@ Total search execution time is measured with `time.perf_counter()` and displayed
          │     ├── search_in_excel()
          │     └── search_web_pages()
          └─► Escapes HTML & wraps matches in <mark> via extract_context()
-```
-
-### Coding Standards
-1. **Centralized Configuration (`config.py`)**: Every constant, relative directory path, limit, timeout, and status code is defined in `UPPERCASE_WITH_UNDERSCORES`. No magic numbers or hardcoded paths appear in logic modules.
-2. **Strictly Relative File Paths**: All file operations use relative paths joined with `os.path.join`. Absolute paths are strictly prohibited.
-3. **100% English Codebase**: All variable names, function names, comments, docstrings, and interface labels are written in clear English.
-4. **100% Docstring Coverage**: Every function across every Python module documents its behavior, parameters, and return values.
 
 ---
 
-## 3. Repository Structure
+## 2. Repository Structure
 
 ```
 SAE3.02/
@@ -140,8 +133,6 @@ http://127.0.0.1:5000
 
 ---
 
-## 6. Author & License
-
-Created by **Belgour Aicha Soulef**.
+## 6. License
 
 This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
