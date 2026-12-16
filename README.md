@@ -6,6 +6,8 @@
 
 **Author & Creator:** Belgour Aicha Soulef
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/belgoursoulef/SAE3.02)
+
 ## 1. Project Overview
 
 **DocSearch** is a local client/server multi-format document and live web search engine built in Python 3 using Flask for SAE 3.02. It supports literal word queries and full Regular Expression (Regex) pattern matching across local documents and live web pages:
@@ -28,7 +30,7 @@ Total search execution time is measured with `time.perf_counter()` and displayed
 
 ---
 
-## 2. Repository Structure
+## 3. Repository Structure
 
 ```
 SAE3.02/
@@ -38,7 +40,8 @@ SAE3.02/
 ├── search_engine.py             # Modular single-responsibility search backend
 ├── setup_samples.py             # Automated sample generator (.txt, .html, .pdf, .xlsx)
 ├── requirements.txt             # Python package dependencies
-├── README.md                    # Project documentation & submission checklist
+├── render.yaml                  # Render 1-click cloud deployment blueprint
+├── README.md                    # Project documentation & deployment guide
 ├── LICENSE                      # MIT License
 ├── documents/
 │   ├── txt/                     # Plain-text files (sample.txt, 42.txt)
@@ -119,6 +122,21 @@ http://127.0.0.1:5000
 
 ---
 
-## 6. License
+## 6. Cloud Deployment (Render)
+
+This repository includes a [render.yaml](render.yaml) Blueprint and `gunicorn` production WSGI configuration to run directly on **Render**:
+
+* **Option A — 1-Click Blueprint Deploy**: Click the **Deploy to Render** button at the top of this README (or open `https://render.com/deploy?repo=https://github.com/belgoursoulef/SAE3.02`), sign in with GitHub, and click **Apply**.
+* **Option B — Manual Web Service on Render**:
+  * **Repository**: `https://github.com/belgoursoulef/SAE3.02`
+  * **Runtime**: `Python 3`
+  * **Build Command**: `pip install -r requirements.txt && python setup_samples.py`
+  * **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60`
+
+---
+
+## 7. Author & License
+
+Created by **Belgour Aicha Soulef**.
 
 This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.

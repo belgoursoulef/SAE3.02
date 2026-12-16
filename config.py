@@ -5,12 +5,19 @@ Centralized configuration constants for the DocSearch application.
 All constants follow UPPERCASE_WITH_UNDERSCORES naming and use relative paths.
 """
 
+import os
+
 # ---------------------------------------------------------------------------
-# Server Configuration
+# Server Configuration (Local Defaults + Render Cloud Compatibility)
 # ---------------------------------------------------------------------------
-HOST = "127.0.0.1"
-PORT = 5000
-DEBUG = True
+DEFAULT_HOST = "127.0.0.1"
+RENDER_HOST = "0.0.0.0"
+DEFAULT_PORT = "5000"
+
+IS_RENDER = os.environ.get("RENDER", "").lower() == "true"
+HOST = RENDER_HOST if IS_RENDER else DEFAULT_HOST
+PORT = int(os.environ.get("PORT", DEFAULT_PORT))
+DEBUG = not IS_RENDER
 HTTP_BAD_REQUEST = 400
 
 # ---------------------------------------------------------------------------
