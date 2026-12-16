@@ -1,5 +1,9 @@
 # DocSearch Multi-Format & Live Web Search Engine
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
+
 **Author & Creator:** Belgour Aicha Soulef
 
 ## 1. Project Overview
@@ -19,8 +23,8 @@ Total search execution time is measured with `time.perf_counter()` and displayed
 
 ## 2. Architecture 
 
+<img width="6148" height="5408" alt="belgoursoulef-sae3 02-diagram" src="https://github.com/user-attachments/assets/9c9410c0-e6d8-4b71-bb32-3f92c4ff3004" />
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
 
 ---
 
