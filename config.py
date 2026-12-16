@@ -81,7 +81,7 @@ HTML_BLOCK_TAGS = (
     "li", "td", "th", "blockquote", "pre", "div",
 )
 
-MAX_WEB_RESULTS = 4
+MAX_WEB_RESULTS = 8
 MAX_WEB_WORKERS = 4
 MAX_SNIPPETS_PER_PAGE = 6
 REQUEST_TIMEOUT = 5
