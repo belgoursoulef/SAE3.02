@@ -100,7 +100,7 @@ SAE3.02/
 
 ## 5. Running & Using the Application
 Directly via https://docsearch-sae302.onrender.com/ 
-
+Or
 Start the local Flask server:
 
 ```bash
