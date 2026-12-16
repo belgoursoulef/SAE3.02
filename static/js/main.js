@@ -1,362 +1,309 @@
 /**
- * main.js — DocSearch Liquid Glass, Upload & SERP Controller
+ * main.js — DOCSEARCH controller
  *
- * Manages specular light refraction, Home/Results state transitions,
- * cancellable live search requests, SERP card rendering, and drag-and-drop uploads.
+ * Home/Results states, interactive Roman letter wave, search requests,
+ * result cards, document selection panel and drag-and-drop upload.
  */
 
 "use strict";
 
 /* --------------------------------------------------------------------------
-   Constants & SVG Icons
+   Helpers & icons
    -------------------------------------------------------------------------- */
-const ALLOWED_UPLOAD_EXTENSIONS = new Set([".txt", ".html", ".pdf", ".xlsx"]);
+const $ = (id) => document.getElementById(id);
 
-const FORMAT_SVGS = {
-  TXT: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
-  HTML: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
-  PDF: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 13v4"></path><path d="M9 13h2a1.5 1.5 0 0 1 0 3H9"></path></svg>`,
-  XLSX: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`,
-  WEB: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`,
+/** Create an element with an optional class name and text content. */
+function el(tag, className = "", text = undefined) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/** Wrap SVG shapes into a 24x24 outline icon. */
+const icon = (shapes, size = 15, stroke = 2.1) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" ` +
+  `stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
+
+const PAGE_SHAPES =
+  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>';
+
+const FORMAT_ICONS = {
+  TXT: icon(`${PAGE_SHAPES}<path d="M16 13H8M16 17H8"/>`),
+  HTML: icon('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
+  PDF: icon(`${PAGE_SHAPES}<path d="M9 13v4M9 13h2a1.5 1.5 0 0 1 0 3H9"/>`),
+  XLSX: icon('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'),
+  WEB: icon('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
 };
-
-const MORE_ICON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>`;
-
-/* --------------------------------------------------------------------------
-   DOM Elements
-   -------------------------------------------------------------------------- */
-const appElement         = document.getElementById("app");
-const miniLogo           = document.getElementById("mini-logo");
-const searchBarContainer = document.getElementById("search-bar-container");
-const searchBarSlot      = document.getElementById("search-bar-slot");
-const homeHero           = document.querySelector(".home-hero");
-const searchBar          = document.getElementById("search-bar");
-
-const queryInput         = document.getElementById("query-input");
-const clearBtn           = document.getElementById("clear-btn");
-const regexBtn           = document.getElementById("regex-btn");
-const caseBtn            = document.getElementById("case-btn");
-const searchBtn          = document.getElementById("search-btn");
-const progressBar        = document.getElementById("progress-bar");
-
-const topicContainer     = document.getElementById("topic-container");
-const topicInput         = document.getElementById("topic-input");
-
-const helpBtn            = document.getElementById("help-btn");
-const helpModal          = document.getElementById("help-modal");
-const helpCloseBtn       = document.getElementById("help-close-btn");
-
-const uploadBtn          = document.getElementById("upload-btn");
-const fileInput          = document.getElementById("file-input");
-const dropOverlay        = document.getElementById("drop-overlay");
-const uploadToast        = document.getElementById("upload-toast");
-const toastTitle         = document.getElementById("toast-title");
-const toastMessage       = document.getElementById("toast-message");
-
-const tabButtons         = document.querySelectorAll(".tab-btn");
-const resultsStats       = document.getElementById("results-stats");
-const errorBanner        = document.getElementById("error-banner");
-const serpList           = document.getElementById("serp-list");
-const emptyState         = document.getElementById("empty-state");
+const CHECK_ICON = icon('<polyline points="20 6 9 17 4 12"/>', 12, 3.2);
+const UPLOAD_EXTENSIONS = [".txt", ".html", ".pdf", ".xlsx"];
 
 /* --------------------------------------------------------------------------
-   Application State
+   Elements & state
    -------------------------------------------------------------------------- */
-let isRegexMode            = false;
-let isCaseSensitive        = false;
-let currentFilter          = "all";
-let activeSearchController = null;
+const app = $("app");
+const searchBar = $("search-bar");
+const searchBarContainer = $("search-bar-container");
+const queryInput = $("query-input");
+const clearBtn = $("clear-btn");
+const progressBar = $("progress-bar");
+const resultsStats = $("results-stats");
+const errorBanner = $("error-banner");
+const emptyState = $("empty-state");
+const serpList = $("serp-list");
+const docsList = $("docs-list");
+const helpModal = $("help-modal");
+const dropOverlay = $("drop-overlay");
+const uploadToast = $("upload-toast");
+const tabButtons = document.querySelectorAll(".tab-btn");
+
+let isRegexMode = false;
+let isCaseSensitive = false;
+let currentFilter = "all";
+let searchController = null;
+
+let allDocuments = [];
+let selectedPaths = new Set();
+let documentsLoaded = false;
 
 /* --------------------------------------------------------------------------
-   Throttled Liquid Glass Light Tracking (requestAnimationFrame)
+   Interactive Roman letter wave (home title) & search-bar light tracking
    -------------------------------------------------------------------------- */
-let pointerX = 0;
-let pointerY = 0;
-let glassRafPending = false;
-
-window.addEventListener("mousemove", (event) => {
-  pointerX = event.clientX;
-  pointerY = event.clientY;
-  if (glassRafPending || !searchBar) return;
-
-  glassRafPending = true;
-  requestAnimationFrame(() => {
-    glassRafPending = false;
-    const rect = searchBar.getBoundingClientRect();
-    searchBar.style.setProperty("--glass-x", `${pointerX - rect.left}px`);
-    searchBar.style.setProperty("--glass-y", `${pointerY - rect.top}px`);
-  });
+const letters = [...document.querySelectorAll(".roman-letter")].map((node, index, all) => {
+  // the last letters rest on a slight arch, like the reference video
+  const edge = Math.max(0, index / (all.length - 1) - 0.72) / 0.28;
+  return { node, y: 0, rot: 0, restY: -10 * edge ** 2, restRot: -9 * edge ** 2 };
 });
 
-queryInput.addEventListener("input", () => {
-  clearBtn.classList.toggle("hidden", queryInput.value.length === 0);
-});
+const pointer = { x: -9999, y: -9999 };
+let physicsFrame = null;
+let glassFrame = null;
 
-/* --------------------------------------------------------------------------
-   State Transitions: Home <-> Results
-   -------------------------------------------------------------------------- */
-function transitionToResultsState() {
-  if (appElement.classList.contains("state-home")) {
-    appElement.classList.remove("state-home");
-    appElement.classList.add("state-results");
-    searchBarSlot.appendChild(searchBarContainer);
+/** Ease every letter toward its target lift/tilt around the cursor. */
+function stepLetterPhysics() {
+  physicsFrame = null;
+  if (!app.classList.contains("state-home")) return;
+
+  let moving = false;
+  for (const letter of letters) {
+    const box = letter.node.getBoundingClientRect();
+    const dx = box.left + box.width / 2 - pointer.x;
+    const dy = box.top + box.height / 2 - letter.y - pointer.y;
+    const influence = Math.exp(-(dx * dx) / (2 * 110 ** 2)) * Math.exp(-(dy * dy) / (2 * 165 ** 2));
+
+    const targetY = letter.restY - 22 * influence;
+    const targetRot = letter.restRot + Math.max(-16, Math.min(16, (dx / 85) * 14 * influence));
+    letter.y += (targetY - letter.y) * 0.14;
+    letter.rot += (targetRot - letter.rot) * 0.14;
+    moving ||= Math.abs(targetY - letter.y) > 0.04 || Math.abs(targetRot - letter.rot) > 0.04;
+
+    letter.node.style.transform =
+      `translate3d(0, ${letter.y.toFixed(2)}px, 0) rotate(${letter.rot.toFixed(2)}deg)`;
+  }
+  if (moving) physicsFrame = requestAnimationFrame(stepLetterPhysics);
+}
+
+/** Start the letter animation if it is not already running. */
+function wakeLetterPhysics() {
+  if (!physicsFrame && app.classList.contains("state-home")) {
+    physicsFrame = requestAnimationFrame(stepLetterPhysics);
   }
 }
 
-function transitionToHomeState() {
-  if (activeSearchController) {
-    activeSearchController.abort();
-    activeSearchController = null;
+window.addEventListener("mousemove", (event) => {
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  wakeLetterPhysics();
+
+  if (!glassFrame) {
+    glassFrame = requestAnimationFrame(() => {
+      glassFrame = null;
+      const box = searchBar.getBoundingClientRect();
+      searchBar.style.setProperty("--glass-x", `${pointer.x - box.left}px`);
+      searchBar.style.setProperty("--glass-y", `${pointer.y - box.top}px`);
+    });
   }
-  appElement.classList.remove("state-results");
-  appElement.classList.add("state-home");
-  homeHero.appendChild(searchBarContainer);
+});
+
+window.addEventListener("mouseleave", () => {
+  pointer.x = pointer.y = -9999;
+  wakeLetterPhysics();
+});
+
+/* --------------------------------------------------------------------------
+   Home <-> Results states
+   -------------------------------------------------------------------------- */
+/** Switch to the results layout and move the search bar into the top bar. */
+function showResultsState() {
+  if (app.classList.contains("state-results")) return;
+  app.classList.replace("state-home", "state-results");
+  $("search-bar-slot").appendChild(searchBarContainer);
+}
+
+/** Return to the landing page and reset the search. */
+function showHomeState() {
+  searchController?.abort();
+  searchController = null;
+  app.classList.replace("state-results", "state-home");
+  document.querySelector(".home-hero").appendChild(searchBarContainer);
   queryInput.value = "";
-  clearBtn.classList.add("hidden");
-  errorBanner.classList.add("hidden");
-  emptyState.classList.add("hidden");
-  progressBar.classList.add("hidden");
+  [clearBtn, errorBanner, emptyState, progressBar].forEach((node) => node.classList.add("hidden"));
   resultsStats.textContent = "";
   serpList.innerHTML = "";
+  wakeLetterPhysics();
   queryInput.focus();
 }
 
-miniLogo.addEventListener("click", transitionToHomeState);
+$("mini-logo").addEventListener("click", showHomeState);
 
 /* --------------------------------------------------------------------------
-   Toggle Controls & Filter Tabs
+   Search options & filter tabs
    -------------------------------------------------------------------------- */
-function updateTopicContainerVisibility() {
-  const shouldShow = currentFilter === "web" && isRegexMode;
-  topicContainer.classList.toggle("hidden", !shouldShow);
+/** Show the web-topic field only for regex searches on the Live Web tab. */
+function updateTopicVisibility() {
+  $("topic-container").classList.toggle("hidden", !(currentFilter === "web" && isRegexMode));
 }
 
-regexBtn.addEventListener("click", () => {
+/** Re-run the current search; localOnly skips it while the Live Web tab is active. */
+function rerunSearch(localOnly = false) {
+  if (queryInput.value.trim() && !(localOnly && currentFilter === "web")) executeSearch();
+}
+
+$("regex-btn").addEventListener("click", (event) => {
   isRegexMode = !isRegexMode;
-  regexBtn.classList.toggle("active", isRegexMode);
-  updateTopicContainerVisibility();
+  event.currentTarget.classList.toggle("active", isRegexMode);
+  updateTopicVisibility();
 });
 
-caseBtn.addEventListener("click", () => {
+$("case-btn").addEventListener("click", (event) => {
   isCaseSensitive = !isCaseSensitive;
-  caseBtn.classList.toggle("active", isCaseSensitive);
+  event.currentTarget.classList.toggle("active", isCaseSensitive);
 });
 
-tabButtons.forEach((tab) => {
+tabButtons.forEach((tab) =>
   tab.addEventListener("click", () => {
-    tabButtons.forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    currentFilter = tab.getAttribute("data-filter");
-    updateTopicContainerVisibility();
+    tabButtons.forEach((other) => other.classList.toggle("active", other === tab));
+    currentFilter = tab.dataset.filter;
+    updateTopicVisibility();
+    rerunSearch();
+  })
+);
 
-    if (queryInput.value.trim().length > 0) {
-      executeSearch();
-    }
-  });
+queryInput.addEventListener("input", () =>
+  clearBtn.classList.toggle("hidden", !queryInput.value)
+);
+
+queryInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") executeSearch();
+  if (event.key === "Escape") clearBtn.click();
 });
+
+clearBtn.addEventListener("click", () => {
+  queryInput.value = "";
+  clearBtn.classList.add("hidden");
+  queryInput.focus();
+});
+
+$("search-btn").addEventListener("click", executeSearch);
 
 /* --------------------------------------------------------------------------
-   Toast Notification Helper
+   Toast
    -------------------------------------------------------------------------- */
-let toastTimeoutId = null;
+let toastTimer = null;
 
-/**
- * Display a floating frosted glass notification toast.
- *
- * @param {string} title - Main header title.
- * @param {string} message - Subtitle explanation.
- * @param {boolean} isError - True if toast represents an error.
- */
+/** Show a short notification at the bottom right; isError turns the icon red. */
 function showToast(title, message, isError = false) {
-  if (!uploadToast) return;
-
-  toastTitle.textContent = title;
-  toastMessage.textContent = message;
-
+  $("toast-title").textContent = title;
+  $("toast-message").textContent = message;
   uploadToast.classList.toggle("toast-error", isError);
   uploadToast.classList.remove("hidden");
-  uploadToast.classList.add("toast-visible");
+  requestAnimationFrame(() => uploadToast.classList.add("toast-visible"));
 
-  if (toastTimeoutId) {
-    clearTimeout(toastTimeoutId);
-  }
-
-  toastTimeoutId = setTimeout(() => {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
     uploadToast.classList.remove("toast-visible");
     setTimeout(() => uploadToast.classList.add("hidden"), 300);
   }, 4200);
 }
 
 /* --------------------------------------------------------------------------
-   Google SERP Result Card Construction
+   Result cards
    -------------------------------------------------------------------------- */
-
-/**
- * Format a relative path or URL into Google-style breadcrumbs.
- *
- * @param {string} rawPath - Relative file path or full URL.
- * @returns {string} Formatted breadcrumb string.
- */
-function formatBreadcrumbPath(rawPath) {
-  if (!rawPath) return "";
-  if (rawPath.startsWith("http://") || rawPath.startsWith("https://")) {
-    try {
-      const parsedUrl = new URL(rawPath);
-      const cleanPath = parsedUrl.pathname.replace(/^\/|\/$/g, "");
-      const segments = cleanPath ? cleanPath.split("/").join(" › ") : "";
-      return segments ? `${parsedUrl.origin} › ${segments}` : parsedUrl.origin;
-    } catch {
-      return rawPath;
-    }
+/** Return a "documents › pdf › file.pdf" style breadcrumb for a path or URL. */
+function breadcrumb(reference) {
+  if (!/^https?:\/\//.test(reference)) return reference.split(/[\\/]/).join(" › ");
+  try {
+    const url = new URL(reference);
+    return [url.origin, ...url.pathname.split("/").filter(Boolean)].join(" › ");
+  } catch {
+    return reference;
   }
-  return rawPath.replace(/[\\/]/g, " › ");
 }
 
-/**
- * Extract clean display source name from a search result record.
- *
- * @param {object} item - Result item dictionary.
- * @returns {string} Display brand or filename.
- */
-function extractSourceName(item) {
-  if (item.file_type === "WEB" && item.url) {
-    try {
-      const host = new URL(item.url).hostname.replace(/^www\./, "");
-      const [brand] = host.split(".");
-      return brand ? brand.charAt(0).toUpperCase() + brand.slice(1) : host;
-    } catch {
-      return "Web Page";
-    }
+/** Return the site brand for web results, or the file name for local ones. */
+function sourceName(item) {
+  if (item.file_type !== "WEB") return item.file_name;
+  try {
+    const brand = new URL(item.url).hostname.replace(/^www\./, "").split(".")[0];
+    return brand[0].toUpperCase() + brand.slice(1);
+  } catch {
+    return "Web Page";
   }
-  return item.file_name;
 }
 
-/**
- * Create a circular favicon or format icon badge.
- *
- * @param {object} item - Result item dictionary.
- * @returns {HTMLElement} Circular icon badge element.
- */
-function createFormatIcon(item) {
-  const circle = document.createElement("div");
-  circle.className = `serp-icon-circle format-${item.file_type.toLowerCase()}`;
+/** Create the round format icon; web results swap in the site favicon once loaded. */
+function createFormatIcon({ file_type: type, url }) {
+  const circle = el("div", `serp-icon-circle format-${type.toLowerCase()}`);
+  circle.innerHTML = FORMAT_ICONS[type] || FORMAT_ICONS.WEB;
 
-  if (item.file_type === "WEB" && item.url) {
+  if (type === "WEB" && url) {
+    const favicon = el("img", "serp-favicon-img");
+    favicon.alt = "";
+    favicon.onload = () => circle.replaceChildren(favicon);
     try {
-      const parsed = new URL(item.url);
-      const img = document.createElement("img");
-      img.className = "serp-favicon-img";
-      img.src = `https://www.google.com/s2/favicons?domain=${parsed.hostname}&sz=64`;
-      img.alt = parsed.hostname;
-      img.loading = "lazy";
-
-      const fallback = document.createElement("span");
-      fallback.className = "serp-icon-fallback hidden";
-      fallback.innerHTML = FORMAT_SVGS.WEB;
-
-      img.onerror = () => {
-        img.remove();
-        fallback.classList.remove("hidden");
-      };
-
-      circle.appendChild(img);
-      circle.appendChild(fallback);
-      return circle;
+      favicon.src = `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=64`;
     } catch {
-      // Fall through to SVG icon
+      // invalid URL: keep the generic web icon
     }
   }
-
-  circle.innerHTML = FORMAT_SVGS[item.file_type] || FORMAT_SVGS.WEB;
   return circle;
 }
 
-/**
- * Build a Google SERP result card DOM element.
- *
- * @param {object} item - Result item dictionary from server.
- * @returns {HTMLElement} Result card article element.
- */
+/** Build one result card for a search match. */
 function renderSerpCard(item) {
-  const card = document.createElement("article");
-  card.className = "serp-card";
+  const card = el("article", "serp-card sanded-glass");
 
-  // 1. Header Row
-  const headerRow = document.createElement("div");
-  headerRow.className = "serp-header-row";
-  headerRow.appendChild(createFormatIcon(item));
+  const meta = el("div", "serp-meta-stack");
+  meta.append(
+    el("div", "serp-source-name", sourceName(item)),
+    el("div", "serp-path", breadcrumb(item.url || item.relative_path))
+  );
+  const header = el("div", "serp-header-row");
+  header.append(createFormatIcon(item), meta);
+  if (item.location) header.append(el("span", "location-pill", item.location));
 
-  const metaStack = document.createElement("div");
-  metaStack.className = "serp-meta-stack";
-
-  const sourceName = document.createElement("div");
-  sourceName.className = "serp-source-name";
-  sourceName.textContent = extractSourceName(item);
-  metaStack.appendChild(sourceName);
-
-  const targetReference = item.url || item.relative_path;
-  const pathDisplay = document.createElement("div");
-  pathDisplay.className = "serp-path";
-  pathDisplay.textContent = formatBreadcrumbPath(targetReference);
-  metaStack.appendChild(pathDisplay);
-  headerRow.appendChild(metaStack);
-
-  const actionsRight = document.createElement("div");
-  actionsRight.className = "serp-actions-right";
-
-  if (item.location) {
-    const locationPill = document.createElement("span");
-    locationPill.className = "location-pill";
-    locationPill.textContent = item.location;
-    actionsRight.appendChild(locationPill);
-  }
-
-  const moreBtn = document.createElement("button");
-  moreBtn.type = "button";
-  moreBtn.className = "serp-more-btn";
-  moreBtn.title = "Copy path or URL";
-  moreBtn.setAttribute("aria-label", "Copy path or URL");
-  moreBtn.innerHTML = MORE_ICON_SVG;
-  moreBtn.addEventListener("click", () => {
-    if (navigator.clipboard && targetReference) {
-      navigator.clipboard.writeText(targetReference).then(() => {
-        showToast("Copied to Clipboard", `${targetReference} (${item.location})`);
-      });
-    }
-  });
-  actionsRight.appendChild(moreBtn);
-
-  headerRow.appendChild(actionsRight);
-  card.appendChild(headerRow);
-
-  // 2. Title Row
-  const titleRow = document.createElement("h2");
-  titleRow.className = "serp-title";
-
-  const titleLink = document.createElement("a");
+  const link = el("a", "", item.file_name);
   if (item.url) {
-    titleLink.href = item.url;
-    titleLink.target = "_blank";
-    titleLink.rel = "noopener noreferrer";
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   } else {
-    titleLink.href = `#${encodeURIComponent(item.file_name)}`;
+    link.href = `#${encodeURIComponent(item.file_name)}`;
   }
-  titleLink.textContent = item.file_name;
-  titleRow.appendChild(titleLink);
-  card.appendChild(titleRow);
+  const title = el("h2", "serp-title");
+  title.append(link);
 
-  // 3. Highlighted Context Snippet
-  const snippet = document.createElement("p");
-  snippet.className = "serp-snippet";
-  snippet.innerHTML = item.context;
-  card.appendChild(snippet);
+  const snippet = el("p", "serp-snippet");
+  snippet.innerHTML = item.context; // already HTML-escaped by the server, <mark> only
 
+  card.append(header, title, snippet);
   return card;
 }
 
 /* --------------------------------------------------------------------------
-   Search Execution & Network Request
+   Search request
    -------------------------------------------------------------------------- */
+/** Send the current query to /search and render the answer. */
 async function executeSearch() {
   const query = queryInput.value.trim();
   if (!query) {
@@ -365,35 +312,32 @@ async function executeSearch() {
     return;
   }
 
-  if (activeSearchController) {
-    activeSearchController.abort();
-  }
+  searchController?.abort();
   const controller = new AbortController();
-  activeSearchController = controller;
+  searchController = controller;
 
-  transitionToResultsState();
-
+  showResultsState();
   errorBanner.classList.add("hidden");
   emptyState.classList.add("hidden");
   serpList.innerHTML = "";
   resultsStats.textContent = "Searching...";
   progressBar.classList.remove("hidden");
 
-  const searchUrl = new URL("/search", window.location.origin);
-  searchUrl.searchParams.set("q", query);
-  searchUrl.searchParams.set("mode", isRegexMode ? "regex" : "word");
-  searchUrl.searchParams.set("case_sensitive", String(isCaseSensitive));
-  searchUrl.searchParams.set("filter", currentFilter);
-  searchUrl.searchParams.set("topic", topicInput.value.trim());
+  const params = new URLSearchParams({
+    q: query,
+    mode: isRegexMode ? "regex" : "word",
+    case_sensitive: String(isCaseSensitive),
+    filter: currentFilter,
+    topic: $("topic-input").value.trim(),
+  });
+  if (documentsLoaded && currentFilter !== "web") {
+    params.set("use_selection", "true");
+    selectedPaths.forEach((path) => params.append("selected", path));
+  }
 
   try {
-    const response = await fetch(searchUrl.toString(), {
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      throw new Error(`Server returned HTTP ${response.status}`);
-    }
-
+    const response = await fetch(`/search?${params}`, { signal: controller.signal });
+    if (!response.ok) throw new Error(`Server returned HTTP ${response.status}`);
     const data = await response.json();
 
     if (data.error) {
@@ -403,182 +347,172 @@ async function executeSearch() {
       return;
     }
 
-    const resultCount = data.count || 0;
-    const timeTaken = data.execution_time || "0.000s";
-    resultsStats.textContent = `About ${resultCount} result${resultCount === 1 ? "" : "s"} found in ${timeTaken}`;
-
-    if (resultCount === 0) {
-      emptyState.classList.remove("hidden");
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-    data.results.forEach((resultItem) => {
-      fragment.appendChild(renderSerpCard(resultItem));
-    });
-    serpList.appendChild(fragment);
-  } catch (err) {
-    if (err.name === "AbortError") return;
-    errorBanner.textContent = `Network error: ${err.message}`;
+    const count = data.count || 0;
+    resultsStats.textContent =
+      `About ${count} result${count === 1 ? "" : "s"} found in ${data.execution_time}`;
+    emptyState.classList.toggle("hidden", count > 0);
+    serpList.append(...data.results.map(renderSerpCard));
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    errorBanner.textContent = `Network error: ${error.message}`;
     errorBanner.classList.remove("hidden");
     resultsStats.textContent = "";
   } finally {
-    if (activeSearchController === controller) {
-      activeSearchController = null;
+    if (searchController === controller) {
+      searchController = null;
       progressBar.classList.add("hidden");
     }
   }
 }
 
 /* --------------------------------------------------------------------------
-   Input Triggers
+   Document selection panel
    -------------------------------------------------------------------------- */
-searchBtn.addEventListener("click", executeSearch);
+/** Redraw the document list, selection counter and Select/Deselect buttons. */
+function renderDocuments() {
+  const total = allDocuments.length;
+  const chosen = selectedPaths.size;
+  $("docs-count-pill").textContent = `${chosen} / ${total} selected`;
+  $("select-all-docs-btn").classList.toggle("active", total > 0 && chosen === total);
+  $("deselect-all-docs-btn").classList.toggle("active", total > 0 && chosen === 0);
 
-queryInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    executeSearch();
-  } else if (event.key === "Escape") {
-    queryInput.value = "";
-    clearBtn.classList.add("hidden");
+  docsList.replaceChildren(
+    ...allDocuments.map((doc) => {
+      const isSelected = selectedPaths.has(doc.relative_path);
+      const row = el("button", `doc-select-item${isSelected ? " is-selected" : ""}`);
+      row.type = "button";
+      row.title = doc.relative_path;
+      row.setAttribute("aria-pressed", String(isSelected));
+
+      const checkbox = el("span", "doc-checkbox");
+      checkbox.innerHTML = CHECK_ICON;
+
+      const folder = doc.relative_path.split("/").slice(0, -1).join(" › ");
+      const meta = el("div", "doc-select-meta");
+      meta.append(el("span", "doc-select-name", doc.file_name), el("span", "doc-select-folder", folder));
+
+      row.append(checkbox, createFormatIcon(doc), meta);
+      row.addEventListener("click", () => {
+        if (isSelected) selectedPaths.delete(doc.relative_path);
+        else selectedPaths.add(doc.relative_path);
+        renderDocuments();
+        rerunSearch(true);
+      });
+      return row;
+    })
+  );
+}
+
+/** Load the document list; first load selects all, uploads select the new files. */
+async function loadDocuments(newPaths = []) {
+  try {
+    const response = await fetch("/documents");
+    if (!response.ok) return;
+    allDocuments = (await response.json()).documents || [];
+
+    const existing = new Set(allDocuments.map((doc) => doc.relative_path));
+    if (documentsLoaded) {
+      selectedPaths = new Set([...selectedPaths].filter((path) => existing.has(path)));
+      newPaths.filter((path) => existing.has(path)).forEach((path) => selectedPaths.add(path));
+    } else {
+      selectedPaths = existing;
+      documentsLoaded = true;
+    }
+    renderDocuments();
+  } catch {
+    // the panel simply stays empty while the server is unreachable
   }
+}
+
+$("select-all-docs-btn").addEventListener("click", () => {
+  selectedPaths = new Set(allDocuments.map((doc) => doc.relative_path));
+  renderDocuments();
+  rerunSearch(true);
 });
 
-clearBtn.addEventListener("click", () => {
-  queryInput.value = "";
-  clearBtn.classList.add("hidden");
-  queryInput.focus();
+$("deselect-all-docs-btn").addEventListener("click", () => {
+  selectedPaths.clear();
+  renderDocuments();
+  rerunSearch(true);
 });
 
 /* --------------------------------------------------------------------------
-   Help / Information Modal Controller
+   Help modal
    -------------------------------------------------------------------------- */
-function setHelpModalOpen(isOpen) {
-  if (!helpModal) return;
+/** Open or close the help modal. */
+function setHelpOpen(isOpen) {
   helpModal.classList.toggle("hidden", !isOpen);
   helpModal.setAttribute("aria-hidden", String(!isOpen));
 }
 
-helpBtn.addEventListener("click", () => {
-  setHelpModalOpen(helpModal.classList.contains("hidden"));
-});
-
-helpCloseBtn.addEventListener("click", () => setHelpModalOpen(false));
-
-helpModal.addEventListener("click", (event) => {
-  if (event.target === helpModal) {
-    setHelpModalOpen(false);
-  }
-});
-
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !helpModal.classList.contains("hidden")) {
-    setHelpModalOpen(false);
-  }
-});
+$("help-btn").addEventListener("click", () => setHelpOpen(helpModal.classList.contains("hidden")));
+$("help-close-btn").addEventListener("click", () => setHelpOpen(false));
+helpModal.addEventListener("click", (event) => event.target === helpModal && setHelpOpen(false));
+window.addEventListener("keydown", (event) => event.key === "Escape" && setHelpOpen(false));
 
 /* --------------------------------------------------------------------------
-   File Upload & Drag-and-Drop Controller
+   Upload (button + drag and drop)
    -------------------------------------------------------------------------- */
+/** Upload supported files to /upload, refresh the panel and re-run the search. */
 async function uploadFiles(fileList) {
-  if (!fileList || fileList.length === 0) return;
-
-  const formData = new FormData();
-  let count = 0;
-
-  for (const file of fileList) {
-    const dotIndex = file.name.lastIndexOf(".");
-    const ext = dotIndex >= 0 ? file.name.slice(dotIndex).toLowerCase() : "";
-    if (ALLOWED_UPLOAD_EXTENSIONS.has(ext)) {
-      formData.append("files", file);
-      count++;
-    }
-  }
-
-  if (count === 0) {
-    showToast(
-      "Unsupported Format",
-      "Only .txt, .html, .pdf, and .xlsx files are supported.",
-      true
-    );
+  const files = [...fileList].filter((file) =>
+    UPLOAD_EXTENSIONS.some((extension) => file.name.toLowerCase().endsWith(extension))
+  );
+  if (!files.length) {
+    showToast("Unsupported Format", "Only .txt, .html, .pdf, and .xlsx files are supported.", true);
     return;
   }
 
+  const formData = new FormData();
+  files.forEach((file) => formData.append("files", file));
   progressBar.classList.remove("hidden");
 
   try {
-    const response = await fetch("/upload", {
-      method: "POST",
-      body: formData,
-    });
+    const response = await fetch("/upload", { method: "POST", body: formData });
     const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || "Upload failed.");
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || "Failed to upload document(s).");
-    }
-
-    const fileNames = data.files.map((f) => f.filename).join(", ");
-    showToast(
-      "Document Added",
-      `Saved to relative folder (${fileNames}) · Immediately searchable!`
-    );
-
-    if (queryInput.value.trim().length > 0) {
-      executeSearch();
-    }
-  } catch (err) {
-    showToast("Upload Error", err.message, true);
+    await loadDocuments(data.files.map((file) => file.path));
+    showToast("Document Added", `${data.files.map((file) => file.filename).join(", ")} · Immediately searchable!`);
+    rerunSearch(true);
+  } catch (error) {
+    showToast("Upload Error", error.message, true);
   } finally {
-    if (!activeSearchController) {
-      progressBar.classList.add("hidden");
-    }
+    if (!searchController) progressBar.classList.add("hidden");
   }
 }
 
-uploadBtn.addEventListener("click", () => fileInput.click());
-
+const fileInput = $("file-input");
+$("upload-btn").addEventListener("click", () => fileInput.click());
 fileInput.addEventListener("change", () => {
-  if (fileInput.files && fileInput.files.length > 0) {
-    uploadFiles(fileInput.files);
-    fileInput.value = "";
-  }
+  uploadFiles(fileInput.files);
+  fileInput.value = "";
 });
 
-let dragCounter = 0;
-
+let dragDepth = 0;
 window.addEventListener("dragenter", (event) => {
   event.preventDefault();
-  dragCounter++;
+  dragDepth++;
   dropOverlay.classList.remove("hidden");
 });
-
-window.addEventListener("dragover", (event) => {
-  event.preventDefault();
-});
-
+window.addEventListener("dragover", (event) => event.preventDefault());
 window.addEventListener("dragleave", (event) => {
   event.preventDefault();
-  dragCounter = Math.max(0, dragCounter - 1);
-  if (dragCounter === 0) {
-    dropOverlay.classList.add("hidden");
-  }
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (!dragDepth) dropOverlay.classList.add("hidden");
 });
-
 window.addEventListener("drop", (event) => {
   event.preventDefault();
-  dragCounter = 0;
+  dragDepth = 0;
   dropOverlay.classList.add("hidden");
-
-  if (event.dataTransfer && event.dataTransfer.files.length > 0) {
-    uploadFiles(event.dataTransfer.files);
-  }
+  if (event.dataTransfer.files.length) uploadFiles(event.dataTransfer.files);
 });
 
 /* --------------------------------------------------------------------------
-   Initial Setup
+   Start
    -------------------------------------------------------------------------- */
 window.addEventListener("DOMContentLoaded", () => {
   queryInput.focus();
-  searchBar.style.setProperty("--glass-x", "50%");
-  searchBar.style.setProperty("--glass-y", "50%");
+  wakeLetterPhysics();
+  loadDocuments();
 });

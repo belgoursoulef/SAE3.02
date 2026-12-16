@@ -34,8 +34,7 @@ Total search execution time is measured with `time.perf_counter()` and displayed
 ```
 SAE3.02/
 ├── config.py                    # Centralized uppercase constants & relative paths
-├── app.py                       # Primary Flask web server (/ , /search, /upload)
-├── server.py                    # Secondary entry point for 'python server.py'
+├── app.py                       # Flask web server (/ , /documents, /search, /upload)
 ├── search_engine.py             # Modular single-responsibility search backend
 ├── setup_samples.py             # Automated sample generator (.txt, .html, .pdf, .xlsx)
 ├── requirements.txt             # Python package dependencies
@@ -53,10 +52,11 @@ SAE3.02/
     ├── css/
     │   └── style.css            # Frosted glass UI & responsive SERP layout
     ├── images/
-    │   └── architecture.jpg     # Architecture flow diagram shown in Help modal
+    │   ├── architecture.jpg     # Architecture flow diagram shown in Help modal
+    │   ├── athena_statue.png    # Athena emblem on the home screen
+    │   └── school_of_athens.jpg # Renaissance backdrop for the home screen
     └── js/
-        ├── main.js              # Search controller, SERP renderer & file upload
-        └── shadergradient-bg.js # Hardware-accelerated oceanic WebGL backdrop
+        └── main.js              # Search controller, SERP renderer & file upload
 ```
 
 ---
@@ -106,7 +106,6 @@ Start the local Flask server:
 ```bash
 python app.py
 ```
-*(or `python server.py`)*
 
 Open your browser at:
 ```
