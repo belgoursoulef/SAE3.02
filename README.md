@@ -6,8 +6,6 @@
 
 **Author & Creator:** Belgour Aicha Soulef
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/belgoursoulef/SAE3.02)
-
 ## 1. Project Overview
 
 **DocSearch** is a local client/server multi-format document and live web search engine built in Python 3 using Flask for SAE 3.02. It supports literal word queries and full Regular Expression (Regex) pattern matching across local documents and live web pages:
