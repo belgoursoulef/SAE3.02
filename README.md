@@ -8,7 +8,8 @@
 
 ## 1. Project Overview
 
-<img width="800" height="392" alt="docsearch-preview" src="https://github.com/user-attachments/assets/992ddb23-910a-4e77-ab46-e0f0fe4daed1" />
+<img width="800" height="392" alt="docsearch-preview" src="https://github.com/user-attachments/assets/03a7dfc1-3053-4a14-928e-21568f14b57b" />
+
 
 **DocSearch** is a local client/server multi-format document and live web search engine built in Python 3 using Flask for SAE 3.02. It supports case-sensitive or case-insensitive keyword matching across local documents and live web pages:
 
