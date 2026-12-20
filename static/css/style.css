@@ -1,6 +1,6 @@
 /* ==========================================================================
    style.css — Classical Renaissance theme (The School of Athens)
-   Sanded / frosted matte glass surfaces and monumental Roman typography
+   Optical Liquid Glass refraction, Fresnel rims, and monumental Roman type
    ========================================================================== */
 
 :root {
@@ -13,16 +13,13 @@
   --bronze-soft:    rgba(140, 104, 51, 0.18);
   --on-ink:         #faf7f0;
 
-  /* Sanded glass: heavy blur + micro grain + matte rim */
-  --glass-fill:     rgba(251, 248, 241, 0.64);
-  --glass-fill-hi:  rgba(253, 251, 246, 0.80);
+  /* Optical Liquid Glass tokens */
+  --glass-fill:     rgba(255, 253, 249, 0.36);
+  --glass-fill-hi:  rgba(255, 253, 249, 0.48);
   --glass-rim:      rgba(255, 255, 255, 0.78);
-  --glass-ring:     rgba(48, 39, 27, 0.09);
-  --glass-blur:     blur(54px) saturate(128%) contrast(101%);
-  --glass-shadow:   0 18px 44px -14px rgba(34, 27, 18, 0.13);
+  --glass-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
   --line:           rgba(48, 39, 27, 0.10);
-  --panel:          rgba(255, 255, 255, 0.52);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  --panel:          rgba(255, 255, 255, 0.46);
 
   /* Format pigments */
   --txt:  #2d6a52;
@@ -37,6 +34,13 @@
   --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
   --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* Animated custom property for the travelling edge-glow on result cards */
+@property --edge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,8 +59,17 @@ body {
 
 .hidden { display: none !important; }
 
+/* Visible keyboard focus for interactive controls */
+.tab-btn:focus-visible, .tool-btn:focus-visible, .docs-action-btn:focus-visible,
+.search-submit-btn:focus-visible, .doc-select-item:focus-visible,
+.help-btn:focus-visible, .mini-logo:focus-visible, .clear-btn:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+.liquid-glass-defs { position: fixed; width: 0; height: 0; pointer-events: none; }
+
 /* --------------------------------------------------------------------------
-   Backdrop: faded horizontal School of Athens
+   Backdrop: vivid horizontal School of Athens for lens refraction
    -------------------------------------------------------------------------- */
 .renaissance-backdrop {
   position: fixed;
@@ -71,38 +84,73 @@ body {
 
 .renaissance-backdrop::before {
   background: url("../images/school_of_athens.jpg") center / cover no-repeat;
-  opacity: 0.24;
-  filter: sepia(0.16) saturate(0.75) contrast(0.96);
+  opacity: 0.44;
+  filter: sepia(0.08) saturate(1.12) contrast(1.04);
 }
 
 .renaissance-backdrop::after {
   background:
-    var(--grain),
-    radial-gradient(ellipse at 50% 44%, rgba(246, 242, 234, 0.36) 0%,
-      rgba(243, 239, 230, 0.64) 68%, rgba(237, 231, 219, 0.82) 100%);
+    radial-gradient(ellipse 90% 70% at 30% 30%, rgba(255, 250, 238, 0.30) 0%,
+      rgba(255, 250, 238, 0) 60%),
+    radial-gradient(ellipse 80% 60% at 75% 70%, rgba(226, 214, 188, 0.26) 0%,
+      rgba(226, 214, 188, 0) 62%),
+    radial-gradient(ellipse at 50% 44%, rgba(247, 243, 235, 0.18) 0%,
+      rgba(243, 238, 228, 0.42) 68%, rgba(236, 230, 218, 0.64) 100%);
 }
 
 /* --------------------------------------------------------------------------
-   Shared glass surfaces
+   Shared optical Liquid Glass surfaces
    -------------------------------------------------------------------------- */
-.sanded-glass,
-.top-nav,
-.filter-tabs-bar {
-  background-color: var(--glass-fill);
-  background-image: var(--grain);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-}
-
-.sanded-glass {
+.liquid-glass {
   border: 1px solid var(--glass-rim);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 0 0 1px var(--glass-ring), var(--glass-shadow);
+  /* faint diagonal sheen so surfaces catch light like real glass */
+  background-image: linear-gradient(155deg,
+    rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.10) 30%,
+    rgba(255, 255, 255, 0) 52%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.45),
+    inset 2px 0 5px rgba(255, 195, 228, 0.30),
+    inset -2px 0 5px rgba(165, 232, 255, 0.34),
+    0 14px 36px -10px rgba(26, 20, 12, 0.20),
+    0 2px 8px -2px rgba(26, 20, 12, 0.08);
+}
+
+.lg-pill {
+  background-color: rgba(255, 253, 249, 0.16);
+  backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(190%) contrast(106%) brightness(1.05);
+}
+
+.lg-orb {
+  background-color: rgba(255, 253, 249, 0.14);
+  backdrop-filter: blur(6px) saturate(200%) contrast(108%) brightness(1.06);
+  -webkit-backdrop-filter: blur(6px) saturate(200%) contrast(108%) brightness(1.06);
+}
+
+.lg-card {
+  background-color: var(--glass-fill);
+  backdrop-filter: blur(20px) saturate(190%) contrast(106%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(190%) contrast(106%) brightness(1.06);
+}
+
+html.svg-liquid-glass .lg-pill {
+  backdrop-filter: url(#lg-pill) saturate(165%) brightness(1.04);
+}
+html.svg-liquid-glass .lg-orb {
+  backdrop-filter: url(#lg-orb) saturate(175%) brightness(1.05);
+}
+html.svg-liquid-glass .lg-card {
+  backdrop-filter: url(#lg-card) saturate(155%) brightness(1.05);
 }
 
 .top-nav,
 .filter-tabs-bar {
-  background-color: rgba(248, 245, 237, 0.66);
+  background-color: rgba(250, 247, 240, 0.48);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
   border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* Inky pills and buttons */
@@ -252,31 +300,32 @@ body {
   user-select: none;
   padding: 0.35rem 0.95rem 0.35rem 1.1rem;
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.48) var(--grain);
-  border: 1px solid var(--glass-rim);
-  box-shadow: 0 0 0 1px var(--glass-ring);
   font-family: var(--font-display);
   font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.35s var(--glass-spring), background-color 0.2s ease;
 }
-.mini-logo:hover { background-color: var(--glass-fill-hi); transform: translateY(-1px); }
+.mini-logo:hover { background-color: var(--glass-fill-hi); transform: translateY(-1px) scale(1.03); }
 
 .top-utility-bar { position: fixed; top: 1.15rem; right: 1.5rem; z-index: 1000; }
 
 .help-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--ink);
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.4s var(--glass-spring), background-color 0.2s ease, box-shadow 0.25s ease;
 }
-.help-btn:hover { background-color: var(--glass-fill-hi); transform: translateY(-1px) scale(1.04); }
+.help-btn:hover {
+  background-color: rgba(255, 253, 249, 0.28);
+  transform: scale(1.08);
+}
+.help-btn:active { transform: scale(0.95); }
 .help-btn svg { width: 19px; height: 19px; }
 
 .filter-tabs-bar { padding: 0 1.6rem; }
@@ -331,15 +380,18 @@ body {
   overflow: hidden;
   padding: 0.45rem 0.6rem 0.45rem 1.25rem;
   border-radius: var(--pill);
-  background-image: var(--grain),
-    radial-gradient(circle 320px at var(--glass-x, 50%) var(--glass-y, 50%),
-      rgba(255, 255, 255, 0.72) 0%, rgba(250, 247, 239, 0.52) 60%, rgba(245, 240, 230, 0.44) 100%);
-  transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  transition: transform 0.42s var(--glass-spring), box-shadow 0.25s ease, background-color 0.25s ease;
 }
 .search-bar:hover, .search-bar:focus-within {
-  background-color: var(--glass-fill-hi);
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(48, 39, 27, 0.15), 0 22px 48px -12px rgba(34, 27, 18, 0.16);
+  background-color: rgba(255, 253, 249, 0.26);
+  transform: scale(1.012);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.55),
+    inset 2.5px 0 6px rgba(255, 195, 228, 0.36),
+    inset -2.5px 0 6px rgba(165, 232, 255, 0.42),
+    0 22px 48px -12px rgba(26, 20, 12, 0.24),
+    0 0 0 4px rgba(140, 104, 51, 0.10);
 }
 
 .search-icon { flex-shrink: 0; width: 18px; height: 18px; margin-right: 0.75rem; color: var(--ink-muted); }
@@ -354,7 +406,7 @@ body {
   color: var(--ink);
   font: 1rem var(--font-main);
 }
-.query-input::placeholder, .topic-input::placeholder { color: var(--ink-muted); }
+.query-input::placeholder { color: var(--ink-muted); }
 
 .tool-btn, .docs-action-btn {
   background: rgba(255, 255, 255, 0.55);
@@ -421,9 +473,7 @@ body {
 }
 @keyframes slide { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-.topic-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.38rem 1rem; border-radius: var(--pill); }
-.topic-label { font-size: 0.78rem; font-weight: 600; color: var(--bronze); white-space: nowrap; }
-.topic-input { flex: 1; border: none; outline: none; background: transparent; color: var(--ink); font-size: 0.85rem; }
+
 
 /* --------------------------------------------------------------------------
    Results workspace: result cards + document panel
@@ -467,6 +517,8 @@ body {
 .serp-list { display: flex; flex-direction: column; gap: 1.1rem; }
 
 .serp-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.42rem;
@@ -475,10 +527,59 @@ body {
   animation: rise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
+
+/* Travelling bronze edge-glow, masked to a 1.5px ring */
+.serp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--edge-angle),
+    transparent 0deg, rgba(140, 104, 51, 0) 255deg,
+    rgba(140, 104, 51, 0.55) 292deg, rgba(216, 178, 110, 0.95) 308deg,
+    rgba(140, 104, 51, 0.55) 324deg, transparent 350deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.serp-card:hover::before {
+  opacity: 1;
+  animation: edge-spin 3s linear infinite;
+}
+@keyframes edge-spin { to { --edge-angle: 360deg; } }
+
+/* Diagonal light sweep across the card face on hover */
+.serp-card::after {
+  content: "";
+  position: absolute;
+  top: -70%;
+  bottom: -70%;
+  left: -35%;
+  width: 34%;
+  background: linear-gradient(105deg,
+    transparent 0%, rgba(255, 255, 255, 0.05) 42%,
+    rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0.05) 58%,
+    transparent 100%);
+  transform: translateX(-170%) skewX(-14deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.serp-card:hover::after { transform: translateX(560%) skewX(-14deg); }
+
 .serp-card:hover {
   background-color: var(--glass-fill-hi);
-  transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(48, 39, 27, 0.14), 0 22px 46px -14px rgba(34, 27, 18, 0.17);
+  transform: translateY(-2px) scale(1.005);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.50),
+    inset 2.5px 0 6px rgba(255, 195, 228, 0.34),
+    inset -2.5px 0 6px rgba(165, 232, 255, 0.38),
+    0 22px 46px -14px rgba(26, 20, 12, 0.24);
 }
 
 .serp-header-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
@@ -621,7 +722,7 @@ body {
   overflow-y: auto;
   padding: 1.75rem 2rem;
   border-radius: var(--radius);
-  background-color: rgba(251, 248, 241, 0.88);
+  background-color: rgba(255, 253, 249, 0.64);
   animation: rise 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -690,7 +791,7 @@ code {
   padding: 2.5rem 2rem;
   border: 1.5px dashed rgba(48, 39, 27, 0.35);
   border-radius: 26px;
-  background-color: rgba(251, 248, 241, 0.88);
+  background-color: rgba(255, 253, 249, 0.64);
   text-align: center;
   animation: rise 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -728,7 +829,7 @@ code {
   gap: 0.85rem;
   padding: 0.85rem 1.35rem;
   border-radius: 18px;
-  background-color: rgba(251, 248, 241, 0.9);
+  background-color: rgba(255, 253, 249, 0.64);
 }
 
 .toast-icon-circle {

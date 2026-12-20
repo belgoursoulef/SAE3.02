@@ -37,9 +37,6 @@ FILTER_PDF = "pdf"
 FILTER_XLS = "excel"
 FILTER_WEB = "web"
 
-MODE_WORD = "word"
-MODE_REGEX = "regex"
-
 EXT_TXT = ".txt"
 EXT_HTML = ".html"
 EXT_PDF = ".pdf"
@@ -69,6 +66,7 @@ ALLOWED_EXTENSIONS = frozenset(UPLOAD_FOLDER_MAP)
 DEFAULT_ENCODING = "utf-8"
 CONTEXT_CHARS = 80
 MAX_RESULTS = 100
+MAX_INDEX_ENTRIES = 200
 TIME_DECIMAL_PLACES = 3
 
 # ---------------------------------------------------------------------------
@@ -83,7 +81,6 @@ HTML_BLOCK_TAGS = (
 
 MAX_WEB_RESULTS = 8
 MAX_WEB_WORKERS = 8
-MAX_SNIPPETS_PER_PAGE = 6
 REQUEST_TIMEOUT = 3
 
 USER_AGENT = (

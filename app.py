@@ -50,10 +50,8 @@ def search():
     )
     results, error, execution_time = search_engine.run_search(
         query=query,
-        mode=request.args.get("mode", config.MODE_WORD),
         case_sensitive=is_true("case_sensitive"),
         file_filter=request.args.get("filter", config.FILTER_ALL),
-        topic_keyword=request.args.get("topic", ""),
         selected_paths=selected_paths,
     )
     return jsonify({
@@ -97,4 +95,4 @@ def upload():
 
 
 if __name__ == "__main__":
-    app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG)
+    app.run(host=config.HOST, port=config.PORT, debug=config.DEBUG, threaded=True)

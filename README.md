@@ -9,16 +9,17 @@
 
 ## 1. Project Overview
 
-**DocSearch** is a local client/server multi-format document and live web search engine built in Python 3 using Flask for SAE 3.02. It supports literal word queries and full Regular Expression (Regex) pattern matching across local documents and live web pages:
+**DocSearch** is a local client/server multi-format document and live web search engine built in Python 3 using Flask for SAE 3.02. It supports case-sensitive or case-insensitive keyword matching across local documents and live web pages:
 
 * **Text Files (`.txt`)**: Returns relative file path, exact line numbers, and HTML-safe highlighted surrounding context.
 * **HTML Documents (`.html`)**: Parsed with `BeautifulSoup`. Supports arbitrary filenames including numeric filenames (e.g., `1024.html`), returning semantic block indices and visible text snippets without container duplication.
 * **PDF Documents (`.pdf`)**: Parsed with `pypdf`. Extracts text page by page, returning exact page numbers in Arabic digits and contextual excerpts.
 * **Excel Spreadsheets (`.xlsx`)**: Parsed with `openpyxl` in read-only mode. Inspects every worksheet, returning exact cell coordinates (e.g., `A1`, `B2`, `C14`) and full row context.
-* **Live Web Search (`WEB`)**: Queries live web pages concurrently using `ddgs`, `ThreadPoolExecutor`, `requests`, and `BeautifulSoup`. Includes an automatic `FALLBACK_URLS` safety net in `config.py` so web search never crashes when offline or rate-limited.
+* **Live Web Search (`WEB`)**: Returns real search-engine results — one card per page with title, domain, and highlighted snippet — powered by `ddgs` (DuckDuckGo). Redirect links are resolved concurrently with `ThreadPoolExecutor`, and a `FALLBACK_URLS` safety net in `config.py` keeps web search working when offline or rate-limited.
+* **In-Memory Index**: Extracted document segments are cached by path and file modification time, so repeat searches skip re-parsing entirely (first search builds the index, later ones are near-instant).
 * **Document Upload & Drag-and-Drop**: Allows adding `.txt`, `.html`, `.pdf`, and `.xlsx` files via the search bar upload button or full-window drag-and-drop. Files are sanitized and routed automatically to their relative directories, becoming immediately searchable.
 
-Total search execution time is measured with `time.perf_counter()` and displayed on the results view .
+Total search execution time is measured with `time.perf_counter()` and displayed on the results view.
 
 ---
 
@@ -36,7 +37,6 @@ SAE3.02/
 ├── config.py                    # Centralized uppercase constants & relative paths
 ├── app.py                       # Flask web server (/ , /documents, /search, /upload)
 ├── search_engine.py             # Modular single-responsibility search backend
-├── setup_samples.py             # Automated sample generator (.txt, .html, .pdf, .xlsx)
 ├── requirements.txt             # Python package dependencies
 ├── render.yaml                  # Render 1-click cloud deployment blueprint
 ├── README.md                    # Project documentation & deployment guide
@@ -46,6 +46,8 @@ SAE3.02/
 │   ├── html/                    # HTML documents (sample.html, 1024.html)
 │   ├── pdf/                     # Multi-page PDF files (sample.pdf, 1984.pdf)
 │   └── excel/                   # Excel workbooks (sample.xlsx, 123.xlsx)
+├── tests/
+│   └── test_search_engine.py    # pytest suite for the search backend
 ├── templates/
 │   └── index.html               # Single-page web client template
 └── static/
@@ -91,9 +93,12 @@ SAE3.02/
    pip install -r requirements.txt
    ```
 
-4. **Generate sample documents**:
+The `documents/` folder already contains sample files; you can also add your
+own via the upload button or drag-and-drop in the app.
+
+4. **Run the tests** *(optional)*:
    ```bash
-   python setup_samples.py
+   python -m pytest tests/ -q
    ```
 
 ---
@@ -113,7 +118,6 @@ http://127.0.0.1:5000
 ```
 
 ### Interface Controls
-* **Regex Toggle (`.*`)**: Switch between literal keyword matching and full Python regular expressions.
 * **Case Sensitivity (`Aa`)**: Toggle exact uppercase/lowercase matching.
 * **Upload (`Paperclip` / Drag & Drop)**: Drop `.txt`, `.html`, `.pdf`, or `.xlsx` files anywhere onto the page to add them to the local corpus immediately.
 * **Format Filter Tabs**: Filter matches across `All`, `Text (.txt)`, `HTML`, `PDF`, `Excel (.xlsx)`, and `Live Web`.

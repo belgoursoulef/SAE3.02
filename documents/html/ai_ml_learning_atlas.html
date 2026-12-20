@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A connected learning guide to artificial intelligence, machine learning, deep learning, and modern generative AI.">
+<title>The AI & Machine Learning Learning Atlas</title>
+<style>
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#5e6a80;--line:#e1e6ef;--accent:#425bd5;--accent2:#168b83;--soft:#eef1ff;--soft2:#e9f7f5;--gold:#a76513;--shadow:0 12px 35px rgba(26,39,74,.08);--sidebar:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f0f2f7;border-radius:5px;padding:.08em .32em;font-size:.92em}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:#111a31;color:#e8edff;padding:24px 18px 30px}.brand{font-weight:800;letter-spacing:.02em;font-size:15px;margin-bottom:5px}.brand-sub{font-size:12px;color:#aab6d3;margin-bottom:20px}.search{width:100%;border:1px solid #394765;background:#1a2744;color:#fff;border-radius:9px;padding:11px 12px;font:inherit;outline:none}.search:focus{border-color:#9cafff;box-shadow:0 0 0 3px #425bd544}.nav-label{margin:22px 8px 7px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;color:#8f9cb9}.nav a{display:block;color:#cdd6ec;font-size:13px;padding:5px 9px;border-radius:7px;line-height:1.35}.nav a:hover,.nav a.active{background:#263657;color:#fff;text-decoration:none}.nav .sub{padding-left:22px;color:#aab8d5;font-size:12px}.main{min-width:0;padding:40px clamp(20px,5vw,76px) 90px}.content{max-width:1020px;margin:0 auto}.hero{background:linear-gradient(130deg,#172443,#293f79 62%,#356c83);color:#fff;border-radius:22px;padding:clamp(28px,5vw,58px);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-115px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:#c2d5ff}.hero h1{font-size:clamp(34px,5.3vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px;max-width:760px}.hero p{color:#e0e8fb;max-width:700px;font-size:17px;margin:0 0 18px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{font-size:12px;border:1px solid #ffffff3d;border-radius:99px;padding:5px 10px;color:#f0f4ff}.notice{background:#fff8e9;border-left:4px solid #d99536;padding:13px 16px;border-radius:9px;color:#654513;margin:24px 0}.intro-grid,.grid2,.grid3{display:grid;gap:15px}.intro-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 35px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}.grid3{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}.mini-card,.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 4px 18px #17203308}.mini-card strong{display:block;font-size:14px}.mini-card span{font-size:13px;color:var(--muted)}h2{font-size:30px;letter-spacing:-.025em;line-height:1.2;margin:58px 0 14px;padding-top:12px}h3{font-size:21px;line-height:1.3;margin:32px 0 8px}h4{font-size:16px;margin:22px 0 6px}p{margin:9px 0 14px}.lead{font-size:18px;color:#34415a;max-width:850px}.muted{color:var(--muted)}.kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.callout{border:1px solid #d9e0ff;background:var(--soft);border-radius:12px;padding:16px 18px;margin:18px 0}.callout.green{background:var(--soft2);border-color:#cbe9e4}.callout.warning{background:#fff8e9;border-color:#f0d7ae}.equation{background:#111a31;color:#f4f6ff;padding:15px 18px;border-radius:10px;font-family:Georgia,serif;font-size:19px;overflow-x:auto;margin:14px 0;text-align:center}.equation small{display:block;color:#b9c5e0;font:12px/1.5 ui-sans-serif,system-ui;margin-top:6px}.diagram{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0;overflow:hidden}.diagram figcaption{font-size:12px;color:var(--muted);margin:10px 4px 0}.diagram svg{width:100%;height:auto;display:block;max-height:400px}.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.tag{display:inline-block;background:#edf0fb;color:#3549a7;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;margin:2px 3px 2px 0}.tag.green{background:#e5f5f1;color:#17675e}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:17px 0}table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f3f9;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#4f5c73}tr:last-child td{border-bottom:0}ul,ol{padding-left:23px}li{margin:4px 0}.section-intro{color:#59667d;max-width:850px}.chapter{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}.chapter h3{margin-top:5px}.chapter-no{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}.connect{font-size:13px;color:#47536b;border-left:3px solid var(--accent2);padding:7px 12px;margin:12px 0;background:#f5fbfa}.example{background:#f7f8fc;border:1px solid #e5e9f2;border-radius:11px;padding:15px 17px;margin:14px 0}.example strong{color:#263b85}.small{font-size:13px}.footer{border-top:1px solid var(--line);margin-top:60px;padding-top:24px;color:var(--muted);font-size:13px}.toplink{display:inline-block;margin-top:14px;font-size:12px}.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.progressline{height:5px;background:#e8ebf3;border-radius:99px;margin:10px 0 22px;overflow:hidden}.progressline span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}.hide{display:none!important}.mobilebar{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:14px 16px}.nav{display:none}.sidebar.open .nav{display:block;columns:2}.brand-sub{display:none}.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.search{max-width:360px}.main{padding:24px 16px 60px}.intro-grid,.grid3{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.sidebar.open .nav{columns:1}.hero{border-radius:15px}.hero p{font-size:15px}h2{font-size:25px}h3{font-size:19px}}
+@media print{.layout{display:block}.sidebar{display:none}.main{padding:0}.hero{box-shadow:none;break-inside:avoid}.diagram,.card,.mini-card,.callout{break-inside:avoid}a{color:inherit;text-decoration:underline}body{background:#fff;font-size:11pt}h2{break-before:page}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head"><div><div class="brand">THE AI LEARNING ATLAS</div><div class="brand-sub">A connected guide • foundations to modern AI</div></div><button id="menuBtn" aria-label="Toggle navigation" style="background:#263657;color:white;border:1px solid #506083;border-radius:7px;padding:7px 10px;cursor:pointer">Menu</button></div>
+  <input class="search" id="searchBox" type="search" placeholder="Find a concept…" aria-label="Search guide">
+  <nav class="nav" id="nav">
+    <div class="nav-label">Start here</div>
+    <a href="#map">The big picture</a><a href="#math">Mathematical foundations</a><a href="#data-structures" class="sub">Data, vectors & tensors</a><a href="#linear-algebra" class="sub">Linear algebra</a><a href="#calculus" class="sub">Calculus & gradients</a><a href="#probability" class="sub">Probability & statistics</a><a href="#optimization" class="sub">Optimization & information</a>
+    <div class="nav-label">The learning process</div><a href="#workflow">The ML workflow</a><a href="#representation">Representing data</a><a href="#models-loss">Models, parameters & loss</a><a href="#gradient">Gradient descent & optimizers</a>
+    <div class="nav-label">Video chapters</div>
+    <a href="#supervised">Supervised learning</a><a href="#metrics">Evaluation metrics</a><a href="#knn-trees">KNN & decision trees</a><a href="#generalization">Overfitting & underfitting</a><a href="#ensembles">Random forests & boosting</a><a href="#unsupervised">Clustering & PCA</a><a href="#self-supervised">Self-supervised learning</a><a href="#neuralnets">Neural networks</a><a href="#backprop">Backpropagation</a><a href="#regularization">Vanishing gradients & regularization</a><a href="#hardware">GPUs & deep-learning scale</a><a href="#cnn">CNNs</a><a href="#tokens">Tokens & embeddings</a><a href="#rnn">RNNs</a><a href="#transformers">Attention & transformers</a><a href="#llms">LLMs</a><a href="#hallucinations">Hallucinations & fine-tuning</a><a href="#rl">Reinforcement learning</a><a href="#rlhf">RLHF & reasoning models</a><a href="#generative">GANs & diffusion</a><a href="#multimodal">Voice & multimodal AI</a><a href="#efficiency">Quantization, distillation & LoRA</a><a href="#rag-agents">RAG & AI agents</a>
+    <div class="nav-label">Connect & continue</div><a href="#connections">How the concepts connect</a><a href="#worked">Worked example</a><a href="#roadmap">Study roadmap</a><a href="#projects">Projects & exercises</a><a href="#glossary">Glossary</a><a href="#references">Further learning</a>
+  </nav>
+</aside>
+<main class="main"><div class="content">
+<header class="hero" id="top">
+  <div class="eyebrow">A connected learning reference</div>
+  <h1>The AI & Machine Learning Learning Atlas</h1>
+  <p>From vectors and derivatives to neural networks, transformers, generative models, retrieval systems and agents. Learn not only what each concept means, but why it exists, what mathematics supports it, and what it connects to next.</p>
+  <div class="chips"><span class="chip">Foundations first</span><span class="chip">Mathematical connections</span><span class="chip">Worked examples</span><span class="chip">Concept diagrams</span><span class="chip">Self-study roadmap</span></div>
+</header>
+<div class="notice"><strong>How to use this guide.</strong> The video is a map, not a complete course: 27 minutes can introduce vocabulary but cannot teach all the mathematics or practical skills. Read this guide in sequence, pause to derive equations yourself, and implement small examples. The explanations below expand the chapter list; they are not a transcript of the video.</div>
+<div class="intro-grid">
+  <div class="mini-card"><strong>Artificial intelligence (AI)</strong><span>The broad goal: systems that perform tasks associated with intelligent behaviour.</span></div>
+  <div class="mini-card"><strong>Machine learning (ML)</strong><span>A family of methods that learn patterns or decision rules from data.</span></div>
+  <div class="mini-card"><strong>Deep learning (DL)</strong><span>ML based on neural networks with multiple layers of learned representations.</span></div>
+</div>
+
+<section id="map">
+<div class="kicker">01 · Orientation</div><h2>The big picture: where everything fits</h2>
+<p class="lead">AI is the umbrella. Machine learning is one way to build AI systems. Deep learning is one family within machine learning. Generative AI is not a synonym for all AI: it describes systems whose central task is to generate content such as text, images, audio, video or code.</p>
+<figure class="diagram"><svg viewBox="0 0 850 350" role="img" aria-label="Nested fields diagram showing AI, machine learning, deep learning and generative AI">
+<rect x="30" y="20" width="790" height="305" rx="25" fill="#edf0ff" stroke="#7182df" stroke-width="2"/><text x="58" y="55" font-size="20" font-weight="700" fill="#293b91">ARTIFICIAL INTELLIGENCE</text><text x="58" y="79" font-size="12" fill="#56638a">The broad field: reasoning, planning, perception, language, decision-making</text>
+<rect x="95" y="105" width="665" height="195" rx="20" fill="#e4f5f2" stroke="#3d9b8e" stroke-width="2"/><text x="122" y="137" font-size="18" font-weight="700" fill="#17685e">MACHINE LEARNING</text><text x="122" y="157" font-size="12" fill="#46736e">Systems improve from data or interaction rather than relying only on hand-coded rules</text>
+<rect x="160" y="181" width="530" height="98" rx="16" fill="#dfe7ff" stroke="#536ed3" stroke-width="2"/><text x="185" y="211" font-size="18" font-weight="700" fill="#273d9e">DEEP LEARNING</text><text x="185" y="232" font-size="12" fill="#4c5d94">Multi-layer neural networks learn useful representations</text>
+<rect x="470" y="243" width="195" height="25" rx="12" fill="#fff0d9" stroke="#d49b46"/><text x="567" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#84510c">Generative models</text>
+<text x="58" y="288" font-size="11" fill="#65708b">Not all AI is ML; not all ML is deep learning; not all deep learning is generative.</text>
+</svg><figcaption>Conceptual nesting, not a strict taxonomy of every research area. Generative methods can exist outside deep neural networks too.</figcaption></figure>
+<div class="grid2">
+ <div class="card"><h3>AI built with explicit rules</h3><p>A developer writes rules, logic, search procedures or constraints. A chess engine, for example, can combine search with hand-designed evaluation functions. Such systems can be intelligent without learning all their behaviour from examples.</p></div>
+ <div class="card"><h3>AI built by learning</h3><p>A model receives examples, adjusts internal parameters, and learns a mapping or representation. Rather than manually writing every rule for spam detection, we can train a classifier from labelled emails.</p></div>
+</div>
+<h3>Other major areas within AI</h3>
+<p>AI is broader than machine learning. <strong>Search and planning</strong> explore possible action sequences; <strong>knowledge representation and logic</strong> express facts, rules and relationships; <strong>constraint solving</strong> finds assignments that satisfy requirements; <strong>robotics</strong> combines perception, planning and control in the physical world; and <strong>natural-language processing</strong> and <strong>computer vision</strong> concern language and visual information. Modern systems often combine several of these areas with learned models.</p>
+<div class="callout green"><strong>Keep this distinction in mind:</strong> “AI” is a goal or field; “machine learning” is a methodological family; “neural network” is a model family; “transformer” is an architecture; “LLM” is a model category commonly built with transformer architectures. These words describe different levels.</div>
+</section>
+
+<section id="math">
+<div class="kicker">02 · The foundations behind the algorithms</div><h2>The mathematics that makes ML possible</h2>
+<p class="lead">Most machine-learning systems can be understood as mathematical functions operating on numerical representations. Linear algebra describes the representations and transformations; calculus describes how outputs change; probability describes uncertainty and data; optimization describes how parameters are adjusted.</p>
+<div class="callout"><strong>The central training loop:</strong> represent examples as numbers → use a model to make predictions → measure how wrong those predictions are → calculate how parameters affect that error → update the parameters → test whether the learned pattern generalizes to new data.</div>
+
+<h3 id="data-structures">2.1 Data, data structures, vectors, matrices and tensors</h3>
+<p>A computer cannot directly calculate with ideas such as “a friendly review” or “a photograph of a cat”. Information must be encoded in a machine-readable representation. Data structures organise that information; numerical structures make it possible to perform mathematical operations on it.</p>
+<div class="table-wrap"><table><thead><tr><th>Structure</th><th>Shape / example</th><th>Meaning in ML</th></tr></thead><tbody>
+<tr><td>Scalar</td><td>One number: 0.7</td><td>A learning rate, loss value, probability or one model parameter.</td></tr>
+<tr><td>Vector</td><td>1-D: [2.0, 170, 64]</td><td>One example represented by several features; also gradients and embeddings.</td></tr>
+<tr><td>Matrix</td><td>2-D: 1000 × 3</td><td>A table of 1,000 examples and 3 features; or a layer's weights.</td></tr>
+<tr><td>Tensor</td><td>3-D or higher</td><td>A general multidimensional array: image batches, video frames, attention data.</td></tr>
+<tr><td>Dictionary / map</td><td>key → value</td><td>Useful for metadata, vocabularies, configuration and mapping labels to IDs.</td></tr>
+<tr><td>Graph</td><td>nodes + edges</td><td>Relationships, social networks, molecules, knowledge graphs and graph neural networks.</td></tr>
+<tr><td>Sequence</td><td>[token₁, token₂, …]</td><td>Text, time series, audio frames or any ordered data.</td></tr>
+</tbody></table></div>
+<p>Imagine a dataset of houses. One house might be represented by the vector <span class="mono">x = [area, bedrooms, distance_to_centre]</span>. A whole dataset stacks these vectors into a matrix <span class="mono">X</span>. The target prices form a separate vector <span class="mono">y</span>.</p>
+<div class="equation">X ∈ ℝ<sup>m×d</sup> &nbsp;&nbsp; y ∈ ℝ<sup>m</sup><small>m = number of examples · d = number of features · ℝ means real-valued numbers</small></div>
+<p>The row/column convention should always be stated: in this guide, rows are examples and columns are features. Libraries may expose different layouts for particular operations. A tensor's <em>shape</em> is not decoration: incompatible shapes often reveal a modelling or coding error.</p>
+<div class="connect"><strong>Connects to:</strong> linear algebra (matrix multiplication), statistics (columns are measured variables), computer memory and algorithms (arrays, indexing, batching), and neural networks (tensors flow through layers).</div>
+
+<h3 id="linear-algebra">2.2 Linear algebra: the language of representations</h3>
+<p>Linear algebra studies vectors, matrices, linear transformations, spaces and their geometry. It appears throughout ML because a model often transforms one vector of numbers into another.</p>
+<h4>Vectors and dot products</h4>
+<p>A vector is an ordered collection of values. A dot product multiplies corresponding entries and sums them. If <span class="mono">w</span> contains model weights and <span class="mono">x</span> contains features, their dot product combines the features into a score.</p>
+<div class="equation">w · x = w₁x₁ + w₂x₂ + … + w_dx_d</div>
+<p>For a linear predictor, the score is <span class="mono">ŷ = w · x + b</span>. The weight tells the model how strongly a feature contributes, subject to the feature's scale and the other variables. The bias <span class="mono">b</span> shifts the prediction.</p>
+<h4>Matrices and transformations</h4>
+<p>Matrix multiplication performs many weighted combinations at once. In a neural-network layer, <span class="mono">XW + b</span> maps a batch of input vectors to a batch of output vectors. This is one reason GPUs are so useful: they are designed to perform large numbers of parallel numerical operations.</p>
+<h4>Norms, distance and similarity</h4>
+<p>A norm measures vector magnitude. Euclidean distance measures straight-line distance between points. Cosine similarity compares the angle between vectors, and is often used for text or image embeddings when orientation matters more than magnitude.</p>
+<h4>Basis, projections, eigenvectors and SVD</h4>
+<p>A basis is a set of directions from which vectors in a space can be represented. Projection expresses a vector in terms of a chosen subspace. Eigenvectors are directions that a square linear transformation stretches without rotating; singular value decomposition (SVD) factors a matrix into rotations/reflections and scaling. These ideas help explain dimensionality reduction, PCA, compression and the geometry of learned representations.</p>
+<div class="connect"><strong>Connects to:</strong> feature vectors → linear regression; matrix multiplication → dense neural-network layers; distance → KNN and clustering; dot products → attention scores and embedding search; eigenvectors/SVD → PCA and compression.</div>
+
+<h3 id="calculus">2.3 Calculus: derivatives, partial derivatives and gradients</h3>
+<p>Calculus studies change. A derivative tells us the rate at which a quantity changes when an input changes. In ML, the quantity of interest is often the loss: a scalar that measures how poorly a model performs on examples.</p>
+<p>For one parameter <span class="mono">w</span>, the derivative <span class="mono">dL/dw</span> says how sensitive the loss is to a small change in that parameter. For many parameters, we use partial derivatives and collect them into a <strong>gradient</strong>.</p>
+<div class="equation">∇<sub>θ</sub>L(θ) = [∂L/∂θ₁, ∂L/∂θ₂, …, ∂L/∂θₚ]<sup>T</sup><small>θ is the vector of all trainable parameters; the gradient points in the direction of steepest local increase.</small></div>
+<p>Gradient descent moves in the opposite direction because the immediate objective is to reduce loss. The gradient does not magically predict the exact error on unseen data. It measures how the current loss changes locally as parameters change. Generalization must be checked on separate data.</p>
+<h4>The chain rule: the reason backpropagation works</h4>
+<p>If a calculation is built from nested functions, the chain rule lets us calculate how a change at the beginning affects the final output. Neural networks are compositions of functions: layer 1 feeds layer 2, which feeds layer 3, then a loss. Backpropagation applies the chain rule efficiently from the output back through the layers.</p>
+<div class="example"><strong>Intuition.</strong> If a model's loss is 10 and increasing a weight slightly would increase the loss, the derivative is positive: gradient descent should reduce that weight. If increasing the weight would reduce loss, the derivative is negative: gradient descent should increase it. The derivative's magnitude describes local sensitivity.</div>
+<div class="connect"><strong>Connects to:</strong> derivatives → gradients → gradient descent; partial derivatives + chain rule → backpropagation; second derivatives/Hessians → curvature and some advanced optimizers; differential equations → some continuous-depth and dynamical models.</div>
+
+<h3 id="probability">2.4 Probability and statistics: learning from uncertain samples</h3>
+<p>Real data is noisy, incomplete and sampled from a larger world. Probability gives a language for uncertainty; statistics gives methods for learning from samples and estimating how well a conclusion may hold beyond them.</p>
+<ul>
+<li><strong>Random variable:</strong> a quantity whose value is uncertain, such as tomorrow's temperature or whether an email is spam.</li>
+<li><strong>Distribution:</strong> describes the possible values and their probabilities. The normal, Bernoulli, categorical and Poisson distributions are common examples.</li>
+<li><strong>Expectation:</strong> the probability-weighted average of a quantity. Many training objectives minimize an empirical average that estimates an expected loss.</li>
+<li><strong>Conditional probability:</strong> P(A | B), the probability of A given B. Classification models often estimate P(class | features).</li>
+<li><strong>Bayes' rule:</strong> updates a prior belief using evidence: P(H | E) = P(E | H)P(H) / P(E).</li>
+<li><strong>Likelihood:</strong> how probable the observed data is under a proposed model. Maximum likelihood estimation chooses parameters that make the observed data most likely.</li>
+<li><strong>Sampling and uncertainty:</strong> training data is a sample, so measured performance can vary. Confidence intervals, bootstrap methods and repeated evaluation help quantify that variation.</li>
+</ul>
+<p>Statistics also explains why data splits matter. A model must be evaluated on examples it did not learn from. If information from the test set influences training or preprocessing, the test score can become optimistically biased: this is data leakage.</p>
+<div class="connect"><strong>Connects to:</strong> logistic regression and probabilistic classification; cross-entropy and likelihood; train/validation/test splits; calibration; uncertainty estimates; Bayesian ML; evaluation and scientific experimentation.</div>
+
+<h3 id="optimization">2.5 Optimization, information theory and numerical computing</h3>
+<p><strong>Optimization</strong> is the study of choosing variables to minimize or maximize an objective. ML training is often an optimization problem: find parameters θ that minimize average loss plus any regularization penalty.</p>
+<p><strong>Information theory</strong> studies information and uncertainty. Entropy measures uncertainty in a probability distribution. Cross-entropy measures how costly it is to encode outcomes using a predicted distribution; it is widely used to train classifiers and language models. KL divergence measures how one probability distribution differs from another (it is not a symmetric distance).</p>
+<p><strong>Numerical computing</strong> matters because computers use finite precision. Floating-point rounding, overflow, underflow, unstable operations and poorly scaled features can affect training. Normalization, stable log-sum-exp calculations, suitable data types and gradient checks are practical consequences of this mathematics.</p>
+<div class="connect"><strong>Connects to:</strong> loss design; regularization; softmax and cross-entropy; probabilistic language modelling; numerical stability; mixed-precision training and quantization.</div>
+</section>
+
+<section id="workflow">
+<div class="kicker">03 · The end-to-end process</div><h2>The machine-learning workflow</h2>
+<p class="lead">A model is only one part of an ML system. Data quality, problem definition, evaluation, deployment and monitoring often determine whether a project succeeds.</p>
+<figure class="diagram"><svg viewBox="0 0 900 190" role="img" aria-label="Machine learning workflow from problem to deployment and monitoring"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#5264c9" stroke-width="1.3"/></marker></defs>
+<g font-size="13" text-anchor="middle" font-weight="700"><rect x="10" y="46" width="125" height="65" rx="10" fill="#edf0ff" stroke="#6678d4"/><text x="72" y="73" fill="#25388f">Define</text><text x="72" y="91" fill="#52607e" font-size="10">the problem</text><rect x="165" y="46" width="125" height="65" rx="10" fill="#e7f6f2" stroke="#4b9d91"/><text x="227" y="73" fill="#17675e">Collect</text><text x="227" y="91" fill="#52607e" font-size="10">& inspect data</text><rect x="320" y="46" width="125" height="65" rx="10" fill="#edf0ff" stroke="#6678d4"/><text x="382" y="73" fill="#25388f">Prepare</text><text x="382" y="91" fill="#52607e" font-size="10">features / splits</text><rect x="475" y="46" width="125" height="65" rx="10" fill="#fff3e3" stroke="#d49b46"/><text x="537" y="73" fill="#88530e">Train</text><text x="537" y="91" fill="#52607e" font-size="10">fit parameters</text><rect x="630" y="46" width="115" height="65" rx="10" fill="#edf0ff" stroke="#6678d4"/><text x="687" y="73" fill="#25388f">Evaluate</text><text x="687" y="91" fill="#52607e" font-size="10">unseen data</text><rect x="775" y="46" width="115" height="65" rx="10" fill="#e7f6f2" stroke="#4b9d91"/><text x="832" y="73" fill="#17675e">Deploy</text><text x="832" y="91" fill="#52607e" font-size="10">monitor & update</text></g>
+<g stroke="#5264c9" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M136 78 H158"/><path d="M291 78 H313"/><path d="M446 78 H468"/><path d="M601 78 H623"/><path d="M746 78 H768"/><path d="M687 116 V151 H382 V119"/></g><text x="535" y="169" font-size="11" fill="#52607e" text-anchor="middle">If evaluation is weak, revisit data, features, model choice or the objective.</text></svg><figcaption>A loop, not a one-way checklist. Production systems also need monitoring for data drift, performance decay, latency and safety.</figcaption></figure>
+<h3 id="representation">3.1 Dataset, features and labels</h3>
+<p>A <strong>dataset</strong> is a collection of examples. A <strong>feature</strong> is an input variable used by a model. A <strong>label</strong> or target is the answer the model is trained to predict in supervised learning. In a spam dataset, features might describe words, sender patterns or message metadata; the label might be spam/not spam.</p>
+<p>Feature engineering transforms raw information into useful inputs: extracting day of week from a date, counting words, scaling numerical values, or encoding categories. Deep learning can learn representations automatically, but it does not remove the need for data understanding or sensible preprocessing.</p>
+<h3>3.2 Training, validation and test sets</h3>
+<ul>
+<li><strong>Training set:</strong> used to fit model parameters.</li>
+<li><strong>Validation set:</strong> used to compare designs, tune hyperparameters and decide when to stop training.</li>
+<li><strong>Test set:</strong> held back for a final, relatively unbiased estimate of performance after choices are made.</li>
+</ul>
+<p>For time series, random splitting can leak future information into the past; chronological splitting is usually more appropriate. For grouped observations, keep related records together when splitting. The split must reflect how the model will be used.</p>
+<h3>3.3 Preprocessing and feature preparation</h3>
+<p>Common operations include handling missing values, deduplicating, checking label quality, scaling numeric features, encoding categories, tokenizing text, resizing images and augmenting data. Fit transformations such as standardization on the training data only, then apply those fitted transformations to validation/test data. Otherwise information can leak across the split.</p>
+<p>Standardization often uses <span class="mono">z = (x − μ) / σ</span>, where μ and σ are calculated from the training set. Scaling is particularly important for distance-based algorithms and many gradient-based optimizers.</p>
+</section>
+
+<section id="models-loss">
+<div class="kicker">04 · Models learn by reducing a defined error</div><h2>Models, parameters and loss functions</h2>
+<h3>4.1 What is a model?</h3>
+<p>A model is a mathematical function that maps an input to an output. For example, a house-price model maps the features of a house to a predicted price. A model family defines the kinds of functions that can be represented; training chooses a particular function by setting its parameters.</p>
+<p><strong>Parameters</strong> are values learned from data, such as regression coefficients, tree split choices or neural-network weights and biases. <strong>Hyperparameters</strong> are settings chosen outside the ordinary parameter-fitting process, such as learning rate, tree depth, number of layers, batch size or regularization strength. Some systems learn some hyperparameters too, but the distinction remains useful.</p>
+<h3>4.2 Linear regression</h3>
+<p>Linear regression predicts a continuous numeric value as a weighted sum of input features. With d features:</p>
+<div class="equation">ŷ = w₁x₁ + w₂x₂ + … + w_dx_d + b = wᵀx + b</div>
+<p>The model is “linear” in its parameters. It can still use transformed features such as x² or interactions; the model is linear in the coefficients even if the relationship to the original variable is not a straight line. Linear regression is a foundational model because its assumptions and mathematics are comparatively interpretable.</p>
+<div class="example"><strong>Tiny illustration.</strong> Suppose a simplified model is <span class="mono">predicted_price = 2,000 × area + 15,000</span>. For a 50 m² house it predicts 115,000 in the chosen currency. The coefficient 2,000 and intercept 15,000 are parameters learned from training examples—not universal truths about housing.</div>
+<h3>4.3 Loss functions: how wrong is the model?</h3>
+<p>A loss function maps a prediction and target to a numeric penalty. Training minimizes a chosen objective. Different tasks need different losses because “wrong” has different meanings.</p>
+<div class="table-wrap"><table><thead><tr><th>Loss</th><th>Typical use</th><th>Interpretation / caveat</th></tr></thead><tbody>
+<tr><td>Mean squared error (MSE)</td><td>Regression</td><td>Average squared residual; strongly penalizes large errors.</td></tr>
+<tr><td>Mean absolute error (MAE)</td><td>Regression</td><td>Average absolute residual; less sensitive to extreme errors than MSE.</td></tr>
+<tr><td>Binary cross-entropy</td><td>Binary classification</td><td>Rewards assigning high probability to the correct class; related to Bernoulli negative log-likelihood.</td></tr>
+<tr><td>Categorical cross-entropy</td><td>Multi-class classification</td><td>Penalizes low probability assigned to the correct class.</td></tr>
+<tr><td>Hinge loss</td><td>Margin-based classifiers</td><td>Encourages a decision margin, used in support-vector machines.</td></tr>
+<tr><td>Contrastive / triplet losses</td><td>Representation learning</td><td>Pull related representations together and/or push unrelated ones apart.</td></tr>
+</tbody></table></div>
+<p>The <strong>objective</strong> being optimized may be broader than the data loss. For example, regularization adds a penalty that discourages overly complex parameter values: <span class="mono">objective = data loss + λ × penalty</span>.</p>
+<div class="connect"><strong>Connects to:</strong> model choice determines which functions are possible; loss defines the training target; calculus tells how loss changes with parameters; optimization uses that information to update parameters; statistics asks whether the result generalizes.</div>
+</section>
+
+<section id="gradient">
+<div class="kicker">05 · Learning through optimization</div><h2>Gradient descent, SGD, Adam and hyperparameters</h2>
+<h3>5.1 Gradient descent</h3>
+<p>Imagine the loss as a landscape over possible parameter values. The model begins at some point. The gradient tells us the local direction of steepest increase, so gradient descent steps in the opposite direction.</p>
+<div class="equation">θ<sub>t+1</sub> = θ<sub>t</sub> − η ∇<sub>θ</sub> L(θ<sub>t</sub>)<small>η is the learning rate; θ is the vector of trainable parameters.</small></div>
+<figure class="diagram"><svg viewBox="0 0 780 300" role="img" aria-label="Gradient descent steps descending a bowl-shaped loss curve"><path d="M65 35 V245 H730" stroke="#64718a" stroke-width="2" fill="none"/><text x="24" y="28" fill="#52607e" font-size="12">Loss</text><text x="690" y="274" fill="#52607e" font-size="12">Parameter value</text><path d="M90 75 C180 78 230 220 395 220 C555 220 600 78 690 75" fill="none" stroke="#536bd0" stroke-width="4"/><g fill="#d48d25" stroke="#fff" stroke-width="2"><circle cx="130" cy="100" r="7"/><circle cx="245" cy="176" r="7"/><circle cx="325" cy="207" r="7"/><circle cx="395" cy="220" r="7"/></g><g stroke="#d48d25" stroke-width="2.5" fill="none"><path d="M140 107 L225 163"/><path d="M255 182 L306 201"/><path d="M336 210 L381 218"/></g><g fill="#52607e" font-size="11"><text x="105" y="85">start</text><text x="410" y="213">minimum</text><text x="240" y="255">successive updates move downhill</text></g></svg><figcaption>One-dimensional intuition only. Real neural-network loss surfaces have millions or billions of parameters and are not simple bowls.</figcaption></figure>
+<h3>5.2 Batch gradient descent, stochastic gradient descent and mini-batches</h3>
+<p>Batch gradient descent computes a gradient using the full training set for each update. Stochastic gradient descent (SGD) uses one example at a time. Mini-batch SGD uses a small subset and is the common practical compromise: it improves hardware efficiency while introducing some noise into the gradient estimate.</p>
+<h3>5.3 Learning rate</h3>
+<p>The learning rate controls update size. Too large can make training unstable or cause it to jump over a useful minimum; too small can make progress painfully slow. Learning-rate schedules change it during training, for example by warming up and then decaying.</p>
+<h3>5.4 Momentum and Adam</h3>
+<p><strong>Momentum</strong> accumulates a moving direction from past gradients, helping smooth noisy updates and accelerate movement in consistent directions. <strong>Adam</strong> maintains moving estimates of the first and second moments of gradients, adapting step sizes per parameter. Adam is a widely used default, but it is not always best; optimizer choice should be evaluated for the problem.</p>
+<h3>5.5 Hyperparameter tuning</h3>
+<p>Hyperparameters include learning rate, batch size, regularization strength, model depth, number of trees and embedding dimension. Grid search, random search and Bayesian optimization are ways to explore them. Tune using validation data or cross-validation; do not repeatedly optimize against the final test set.</p>
+</section>
+
+<section id="supervised">
+<div class="kicker">06 · Learning from labelled examples</div><h2>Supervised learning: regression and classification</h2>
+<p>In supervised learning, each training example includes an input and a target. The model learns a mapping from inputs to targets.</p>
+<div class="grid2"><div class="card"><h3>Regression</h3><p>Predicts a numerical quantity, such as temperature, delivery time or house price. Outputs are generally continuous, though constraints may be imposed.</p><span class="tag">MSE / MAE</span><span class="tag">numeric output</span></div><div class="card"><h3>Classification</h3><p>Predicts a category, such as spam/not spam or one of several species. Models may output class scores or probabilities; a decision rule converts these to labels.</p><span class="tag">cross-entropy</span><span class="tag">class probabilities</span></div></div>
+<h3>Useful supervised algorithms beyond linear regression</h3>
+<p><strong>Logistic regression</strong> is a classification model that applies a logistic (sigmoid) function to a linear score to estimate a binary probability. Despite its name, it is commonly used for classification, not continuous-value regression. <strong>Naive Bayes</strong> applies Bayes' rule with a conditional-independence assumption between features given the class; it is simple, fast and often a useful text-classification baseline. <strong>Support-vector machines (SVMs)</strong> seek a decision boundary with a large margin between classes; kernel methods can represent nonlinear boundaries. Each makes different assumptions and has different scaling and tuning needs.</p>
+<p>A classifier's threshold matters. In binary classification, a model might estimate 0.72 probability of fraud. A threshold of 0.5 predicts fraud; a threshold of 0.8 does not. The best threshold depends on the costs of false alarms and missed fraud, not just mathematical convenience.</p>
+<h3 id="metrics">6.1 Accuracy, precision, recall and F1</h3>
+<p>Evaluation metrics summarize different aspects of performance. For binary classification, a confusion matrix counts true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN).</p>
+<div class="table-wrap"><table><thead><tr><th>Actual / predicted</th><th>Predicted positive</th><th>Predicted negative</th></tr></thead><tbody><tr><th>Actually positive</th><td>True positive (TP)</td><td>False negative (FN)</td></tr><tr><th>Actually negative</th><td>False positive (FP)</td><td>True negative (TN)</td></tr></tbody></table></div>
+<div class="grid2"><div class="card"><strong>Accuracy</strong><div class="equation">(TP + TN) / (TP + TN + FP + FN)</div><p class="small">Fraction of all predictions that are correct. Can be misleading with imbalanced classes.</p></div><div class="card"><strong>Precision</strong><div class="equation">TP / (TP + FP)</div><p class="small">Among predicted positives, how many were truly positive?</p></div><div class="card"><strong>Recall / sensitivity</strong><div class="equation">TP / (TP + FN)</div><p class="small">Among actual positives, how many did the model find?</p></div><div class="card"><strong>F1 score</strong><div class="equation">2 × (precision × recall) / (precision + recall)</div><p class="small">Harmonic mean of precision and recall. It does not account for true negatives.</p></div></div>
+<p>For medical screening, missing a genuine case may be costly, so recall can be prioritized. For an automated abuse-report queue with limited reviewers, precision may matter too. ROC-AUC and precision-recall curves examine performance across thresholds; for rare positive classes, precision-recall analysis is often especially informative. Always match metrics to the real-world cost of mistakes.</p>
+</section>
+
+<section id="knn-trees">
+<div class="kicker">07 · Classical models</div><h2>K-nearest neighbors and decision trees</h2>
+<h3>7.1 K-nearest neighbors (KNN)</h3>
+<p>KNN is an instance-based method. To predict for a new point, it finds the k closest training examples under a chosen distance measure. For regression it can average their targets; for classification it can use a majority vote or weighted vote.</p>
+<p>KNN is intuitive and can be effective on small, well-scaled datasets. But prediction can be slow because many training points must be searched. It is sensitive to feature scaling, irrelevant dimensions and the choice of k and distance. In high dimensions, the idea of “near” can become less informative: this is one aspect of the curse of dimensionality.</p>
+<h3>7.2 Decision trees</h3>
+<p>A decision tree repeatedly splits data using questions such as “is area greater than 80 m²?” Each internal node tests a feature; each branch is an outcome; each leaf gives a prediction. Trees can model nonlinear relationships and interactions, and are relatively easy to explain.</p>
+<p>Training chooses splits that improve node purity or reduce a task-specific error. Classification trees often use Gini impurity or entropy; regression trees often use variance or squared error reduction. A very deep tree can memorize training examples, so depth, minimum leaf size and pruning are important controls.</p>
+<h3>7.3 Support-vector machines and Naive Bayes in the classical toolkit</h3>
+<p>These models are worth recognizing even though they are not expanded in the video chapter list. An SVM learns a maximum-margin boundary and can use kernels to model nonlinear relationships; it is sensitive to feature scaling and kernel/hyperparameter choices. Naive Bayes estimates class probabilities using Bayes' rule with a simplifying conditional-independence assumption. It often works surprisingly well with sparse text features, even though its assumptions are rarely literally true.</p>
+<div class="connect"><strong>Connections:</strong> KNN relies on vectors, scaling and distance from linear algebra; trees rely on recursive algorithms and greedy optimization; SVMs connect geometry to optimization; Naive Bayes connects probability to classification; ensembles combine many models to improve stability or accuracy.</div>
+</section>
+
+<section id="generalization">
+<div class="kicker">08 · The central challenge</div><h2>Overfitting, underfitting and generalization</h2>
+<p><strong>Generalization</strong> means performing well on new examples drawn from the intended deployment setting. The training score alone is not enough.</p>
+<div class="grid2"><div class="card"><h3>Underfitting</h3><p>The model is too simple, poorly trained or poorly represented to capture important patterns. Both training and validation performance are weak.</p></div><div class="card"><h3>Overfitting</h3><p>The model captures noise or accidental details in the training data. Training performance is strong but validation/test performance is much worse.</p></div></div>
+<p>This is often described through the <strong>bias–variance trade-off</strong>. High bias corresponds to overly restrictive assumptions; high variance corresponds to sensitivity to the particular training sample. More complexity can reduce bias but increase variance. The best model is not necessarily the most complex one.</p>
+<h3>Ways to reduce overfitting</h3>
+<ul><li>Collect more representative training data, when feasible.</li><li>Reduce unnecessary model complexity or prune a tree.</li><li>Use regularization, dropout or early stopping where appropriate.</li><li>Use data augmentation when transformations preserve the label.</li><li>Use cross-validation and keep the final test set untouched.</li><li>Fix leakage, duplicates and train/test contamination.</li></ul>
+<p>Distribution shift is a separate but related problem: production data may differ from training data. A model can generalize poorly even if its test set was handled correctly, when that test set does not reflect deployment conditions.</p>
+</section>
+
+<section id="ensembles">
+<div class="kicker">09 · Combining models</div><h2>Random forests and gradient boosting</h2>
+<p>An <strong>ensemble</strong> combines several models. The hope is that a group of diverse, reasonably good predictors will be more reliable than one predictor.</p>
+<h3>9.1 Random forests</h3>
+<p>A random forest trains many decision trees using bootstrapped samples of the data and random subsets of candidate features at splits. Their predictions are aggregated—often by averaging for regression or voting for classification. Randomization makes trees less correlated, so averaging reduces variance. Forests are strong general-purpose tabular-data baselines, though they can be large and are not always easy to interpret globally.</p>
+<h3>9.2 Gradient boosting</h3>
+<p>Boosting builds models sequentially. Each new learner focuses on correcting the current ensemble's errors or fitting a residual-like signal. Gradient boosting frames this as optimization in function space; popular implementations use decision trees as weak learners. It is often highly effective on structured/tabular data.</p>
+<div class="table-wrap"><table><thead><tr><th>Random forest</th><th>Gradient boosting</th></tr></thead><tbody><tr><td>Many trees trained mostly independently with randomness.</td><td>Trees built sequentially, each improving the ensemble.</td></tr><tr><td>Aggregation reduces variance.</td><td>Stage-wise fitting reduces remaining errors / loss.</td></tr><tr><td>Often robust with modest tuning.</td><td>Can be very accurate but may need careful tuning.</td></tr></tbody></table></div>
+</section>
+
+<section id="unsupervised">
+<div class="kicker">10 · Finding structure without labels</div><h2>Unsupervised learning: clustering and PCA</h2>
+<p>Unsupervised learning looks for structure in data without a supplied target label. It is useful for exploration, compression, anomaly discovery and representation learning. “No labels” does not mean “no assumptions”: each algorithm defines what kind of structure it seeks. A related setting is <strong>semi-supervised learning</strong>, which combines a small labelled dataset with a larger unlabelled dataset. It can be useful when labels are expensive but raw examples are plentiful.</p>
+<h3>10.1 Clustering</h3>
+<p><strong>K-means</strong> partitions points into k clusters by alternating between assigning points to their nearest centroid and updating centroids to the mean of assigned points. It works best when the chosen distance and roughly compact cluster assumptions make sense. The number k must be selected, and results can depend on initialization and scaling.</p>
+<p>Other approaches include hierarchical clustering, which builds a tree of cluster merges/splits, and DBSCAN, which groups dense regions and can mark isolated points as noise. Their assumptions differ: no clustering algorithm discovers a single objectively correct grouping in every dataset. <strong>Anomaly detection</strong> is a related task that identifies observations that differ substantially from expected patterns; it can be unsupervised, semi-supervised or supervised depending on the available labels.</p>
+<h3>10.2 Principal component analysis (PCA)</h3>
+<p>PCA is a linear dimensionality-reduction method. It finds orthogonal directions (principal components) that capture as much variance as possible, in descending order. In common implementations, this is computed using eigen-decomposition of a covariance matrix or singular value decomposition.</p>
+<p>PCA can compress data, visualize high-dimensional patterns in two or three dimensions, reduce noise, and help with correlated features. It is unsupervised: a direction of high variance is not necessarily a direction that predicts the target best. Standardize features first when their scales are not directly comparable.</p>
+<div class="connect"><strong>Connections:</strong> vector distances → clustering; covariance, eigenvectors and SVD → PCA; lower-dimensional representations → visualization, compression and downstream ML.</div>
+</section>
+
+<section id="self-supervised">
+<div class="kicker">11 · Learning from the data itself</div><h2>Self-supervised learning</h2>
+<p>Self-supervised learning creates a training signal from the input data itself rather than requiring a person to label every example. For language, a common task is to predict missing or next tokens. For images, a system might predict masked patches or learn that two altered views of the same image should have related representations.</p>
+<p>It is often used for pretraining on large, mostly unlabelled collections. The resulting representations can then be adapted to a specific task using a smaller labelled dataset, fine-tuning, a linear probe or another downstream method.</p>
+<p>Self-supervised learning is a type of learning setup, not one specific architecture. It can use transformers, CNNs and other model families. It is distinct from unsupervised learning in the narrow sense because it defines an explicit proxy task and training target, even though human labels are not needed.</p>
+</section>
+
+<section id="neuralnets">
+<div class="kicker">12 · Learning representations through layers</div><h2>Neural networks explained</h2>
+<p>A neural network is a composition of parameterized functions. Each layer transforms its input. Nonlinear activation functions allow the network to represent patterns more complex than one linear transformation.</p>
+<figure class="diagram"><svg viewBox="0 0 820 320" role="img" aria-label="Feed-forward neural network with input, hidden and output layers"><g stroke="#c6cee0" stroke-width="1.5"><path d="M120 80 L340 58 M120 80 L340 150 M120 80 L340 242 M120 160 L340 58 M120 160 L340 150 M120 160 L340 242 M120 240 L340 58 M120 240 L340 150 M120 240 L340 242"/><path d="M380 58 L620 105 M380 58 L620 210 M380 150 L620 105 M380 150 L620 210 M380 242 L620 105 M380 242 L620 210"/></g><g fill="#edf0ff" stroke="#546bd0" stroke-width="2"><circle cx="120" cy="80" r="23"/><circle cx="120" cy="160" r="23"/><circle cx="120" cy="240" r="23"/></g><g fill="#e6f5f1" stroke="#329589" stroke-width="2"><circle cx="360" cy="58" r="23"/><circle cx="360" cy="150" r="23"/><circle cx="360" cy="242" r="23"/></g><g fill="#fff0dc" stroke="#d99a3f" stroke-width="2"><circle cx="640" cy="105" r="23"/><circle cx="640" cy="210" r="23"/></g><g font-size="12" fill="#26334e" text-anchor="middle"><text x="120" y="285">Input layer</text><text x="360" y="285">Hidden layer</text><text x="640" y="255">Output layer</text><text x="120" y="84">x₁</text><text x="120" y="164">x₂</text><text x="120" y="244">x₃</text><text x="360" y="62">h₁</text><text x="360" y="154">h₂</text><text x="360" y="246">h₃</text><text x="640" y="109">ŷ₁</text><text x="640" y="214">ŷ₂</text><text x="240" y="24" fill="#536bd0">learned weights</text><text x="505" y="24" fill="#329589">nonlinear representations</text></g></svg><figcaption>Simplified fully connected feed-forward network. Real networks may contain many more layers, skip connections, normalization and specialized modules.</figcaption></figure>
+<p>A typical layer computes <span class="mono">h = f(Wx + b)</span>. The matrix W and vector b are trainable parameters; f is an activation function such as ReLU, GELU or sigmoid. Stacking layers creates a hierarchy of learned representations.</p>
+<h3>Common activation functions</h3>
+<ul><li><strong>ReLU:</strong> max(0, x). Simple and effective in many hidden layers, but units can become inactive for inputs that always produce negative pre-activations.</li><li><strong>Sigmoid:</strong> maps values to (0, 1). Useful for binary probability outputs, but can saturate and yield small gradients.</li><li><strong>Tanh:</strong> maps to (−1, 1), also saturating for large magnitudes.</li><li><strong>GELU:</strong> smooth activation widely used in transformer feed-forward blocks.</li><li><strong>Softmax:</strong> turns a vector of scores into a probability distribution that sums to one, often for multi-class output.</li></ul>
+<p>Neural networks can learn features from raw or lightly processed input. This flexibility makes them powerful for images, audio and language, but it also means they often require substantial data, compute, careful regularization and evaluation.</p>
+</section>
+
+<section id="backprop">
+<div class="kicker">13 · How a neural network learns</div><h2>Backpropagation</h2>
+<p>Training a neural network typically has two computational phases. In the <strong>forward pass</strong>, data flows through the layers to produce predictions and a loss. In the <strong>backward pass</strong>, derivatives of the loss are propagated through the computation graph using the chain rule. An optimizer then updates the parameters.</p>
+<figure class="diagram"><svg viewBox="0 0 820 240" role="img" aria-label="Forward and backward passes in a neural network"><defs><marker id="fwd" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#536bd0" stroke-width="1.5"/></marker><marker id="bwd" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#168b83" stroke-width="1.5"/></marker></defs><g font-size="13" text-anchor="middle"><rect x="20" y="80" width="125" height="65" rx="9" fill="#edf0ff" stroke="#536bd0"/><text x="82" y="108" fill="#27388f" font-weight="700">Input</text><text x="82" y="127" fill="#56627b" font-size="10">features x</text><rect x="190" y="80" width="130" height="65" rx="9" fill="#edf0ff" stroke="#536bd0"/><text x="255" y="108" fill="#27388f" font-weight="700">Forward pass</text><text x="255" y="127" fill="#56627b" font-size="10">layers / weights</text><rect x="365" y="80" width="120" height="65" rx="9" fill="#fff2df" stroke="#d49b46"/><text x="425" y="108" fill="#85500c" font-weight="700">Loss</text><text x="425" y="127" fill="#56627b" font-size="10">compare to target</text><rect x="530" y="80" width="125" height="65" rx="9" fill="#e5f6f2" stroke="#329589"/><text x="592" y="108" fill="#17675e" font-weight="700">Backward pass</text><text x="592" y="127" fill="#56627b" font-size="10">chain rule / gradients</text><rect x="690" y="80" width="115" height="65" rx="9" fill="#e5f6f2" stroke="#329589"/><text x="747" y="108" fill="#17675e" font-weight="700">Update</text><text x="747" y="127" fill="#56627b" font-size="10">optimizer</text></g><g fill="none" stroke-width="2.3"><path d="M145 112 H183 M320 112 H358 M485 112 H523 M655 112 H683" stroke="#536bd0" marker-end="url(#fwd)"/><path d="M592 151 V195 H255 V151" stroke="#168b83" stroke-dasharray="5 4" marker-end="url(#bwd)"/></g><text x="430" y="218" fill="#168b83" font-size="11" text-anchor="middle">Gradients indicate how each parameter contributes to the loss.</text></svg><figcaption>The optimizer update usually follows gradient calculation. The loop repeats across batches and epochs.</figcaption></figure>
+<p>For a network with weights W, the optimizer needs quantities such as <span class="mono">∂L/∂W</span>. Computing these derivatives manually becomes impractical for large networks. Automatic differentiation systems (such as PyTorch autograd) construct or track the computation and apply the chain rule to calculate them.</p>
+<div class="callout green"><strong>Terminology:</strong> Backpropagation calculates gradients. Gradient descent, SGD, Adam or another optimizer uses those gradients to update parameters. They are connected, but they are not the same operation.</div>
+</section>
+
+<section id="regularization">
+<div class="kicker">14 · Making learning stable</div><h2>Vanishing gradients, exploding gradients and regularization</h2>
+<h3>14.1 Vanishing and exploding gradients</h3>
+<p>Backpropagation multiplies derivatives as it travels through layers. If many factors are smaller than one, gradients can shrink toward zero; earlier layers then learn very slowly. If many factors are large, gradients can grow dramatically and training can become unstable. These are the vanishing- and exploding-gradient problems.</p>
+<p>They have historically been especially challenging in long recurrent networks, but can also affect deep feed-forward networks. Helpful techniques include suitable initialization, normalized activations, residual/skip connections, gated architectures (such as LSTMs), gradient clipping for exploding gradients, and activation choices that preserve useful gradients.</p>
+<h3>14.2 Regularization</h3>
+<p>Regularization discourages a model from relying on overly complex or fragile solutions. It is not one technique; it is a family of techniques.</p>
+<ul><li><strong>L1 penalty:</strong> adds a term proportional to the sum of absolute parameter values; can encourage sparse weights.</li><li><strong>L2 / weight decay:</strong> penalizes large squared weights; often encourages smoother, less extreme parameter values.</li><li><strong>Dropout:</strong> randomly masks activations during training to reduce reliance on particular units.</li><li><strong>Early stopping:</strong> stops training when validation performance stops improving.</li><li><strong>Data augmentation:</strong> creates label-preserving variations, such as image crops or flips where appropriate.</li></ul>
+<p>Regularization is a trade-off: too little can overfit; too much can prevent the model from learning the signal.</p>
+</section>
+
+<section id="hardware">
+<div class="kicker">15 · Compute and scale</div><h2>GPUs and the deep-learning boom</h2>
+<p>Deep learning relies heavily on large tensor operations: matrix multiplications, convolutions and other parallel calculations. GPUs were designed to execute many similar operations concurrently, making them well suited to neural-network workloads. CPUs remain important for general processing, data loading and control flow; specialised accelerators may also be used.</p>
+<p>Scaling has involved more than faster chips. It also depends on data pipelines, memory bandwidth, distributed training, efficient kernels, numerical precision, communication between devices, software frameworks and careful experiment management.</p>
+<p>Training and inference are different workloads. <strong>Training</strong> calculates gradients and updates parameters, typically requiring storage of intermediate activations. <strong>Inference</strong> uses a trained model to produce outputs and is often optimized for latency, throughput, memory use and cost.</p>
+<div class="connect"><strong>Connections:</strong> linear algebra → GPU matrix operations; tensors → accelerator memory; batch size → throughput and memory; mixed precision/quantization → speed and memory; distributed systems → large-scale training and serving.</div>
+</section>
+
+<section id="cnn">
+<div class="kicker">16 · Computer vision</div><h2>Convolutional neural networks (CNNs)</h2>
+<p>A CNN is a neural-network architecture especially suited to grid-like data such as images. A <strong>convolutional filter</strong> slides across an input and computes local weighted combinations. Early layers can respond to simple visual patterns; deeper layers can combine those responses into more complex patterns.</p>
+<p>Key ideas include:</p>
+<ul><li><strong>Local receptive fields:</strong> each filter examines a local region rather than every pixel at once.</li><li><strong>Weight sharing:</strong> the same filter is applied at many positions, reducing parameters and allowing a feature to be detected in different locations.</li><li><strong>Feature maps:</strong> outputs of filters, indicating where patterns are detected.</li><li><strong>Stride and padding:</strong> control how a filter moves and the output dimensions.</li><li><strong>Pooling:</strong> reduces spatial resolution, though many modern architectures use strided convolutions or other designs instead.</li></ul>
+<p>CNNs have powered image classification, object detection, segmentation and medical-image analysis. Vision architectures have also evolved to include transformers and hybrid designs.</p>
+<div class="connect"><strong>Connections:</strong> convolution is a structured linear operation; filters are learned parameters; backpropagation trains them; image tensors have height × width × channels dimensions.</div>
+</section>
+
+<section id="tokens">
+<div class="kicker">17 · Turning language into numbers</div><h2>Tokens and embeddings</h2>
+<h3>17.1 Tokenization</h3>
+<p>Language models do not usually read text as whole human words. A tokenizer divides text into tokens—often word pieces, frequent character sequences, punctuation or special markers—and maps them to integer IDs. The vocabulary and tokenization algorithm determine how a string is segmented.</p>
+<p>A token is not necessarily a word. A rare word may split into multiple pieces; spaces or punctuation can be represented in token IDs. Tokenization affects sequence length, cost, context-window usage and how well a model handles different languages or unusual text.</p>
+<h3>17.2 Embeddings</h3>
+<p>An embedding maps a discrete item (such as a token, user, product or image) to a learned vector in a continuous space. The vector can encode useful relationships for a task. In language models, token embeddings turn token IDs into vectors that the network can process. Positional information is also needed so the model can represent token order.</p>
+<p>Embeddings are not dictionaries of fixed meanings. Their geometry is learned from training objectives and can encode many contextual or statistical associations. In transformer models, a token's representation changes as it interacts with other tokens across layers.</p>
+<div class="connect"><strong>Connections:</strong> token IDs → lookup into embedding matrices; vectors → linear algebra; semantic similarity → cosine similarity / nearest-neighbour search; learned features → transformers and RAG retrieval.</div>
+</section>
+
+<section id="rnn">
+<div class="kicker">18 · Sequence modelling</div><h2>Recurrent neural networks (RNNs)</h2>
+<p>An RNN processes an ordered sequence one step at a time. It maintains a hidden state that summarizes information from earlier steps, updating it as each new element arrives. This makes RNNs suitable for time series, text and other sequential data.</p>
+<p>Basic RNNs can struggle to preserve information across long sequences because gradients may vanish or explode through repeated time steps. LSTMs and GRUs use gates to control what information is retained, updated or forgotten. They were important sequence models before transformers became dominant in many language tasks.</p>
+<p>RNNs process a sequence recurrently, which can make parallelization across sequence positions difficult. Transformers use attention to allow tokens to interact more directly, at the cost of attention computations and memory that can grow substantially with sequence length in standard full attention.</p>
+</section>
+
+<section id="transformers">
+<div class="kicker">19 · A major architecture shift</div><h2>Attention and transformers</h2>
+<h3>19.1 Attention</h3>
+<p>Attention lets a model build a representation of one position using information from other positions. In scaled dot-product attention, queries (Q) are compared with keys (K) to create relevance scores; softmax converts these scores into weights; those weights combine values (V).</p>
+<div class="equation">Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V<small>Q = queries · K = keys · V = values · dₖ = key-vector dimension</small></div>
+<p>Intuitively, a query asks “what information should I look for?”, keys describe what each position offers, and values contain information to be combined. This analogy is useful, but Q/K/V are learned vector projections, not literal questions and database keys.</p>
+<h3>19.2 Transformer architecture</h3>
+<p>A transformer layer commonly contains a self-attention block and a position-wise feed-forward network, together with residual connections and normalization. Positional information is added because attention itself does not automatically encode sequence order. Multi-head attention runs several attention operations in parallel so different heads can learn different patterns.</p>
+<figure class="diagram"><svg viewBox="0 0 720 380" role="img" aria-label="Simplified transformer block diagram"><g text-anchor="middle" font-size="13"><rect x="220" y="15" width="280" height="40" rx="8" fill="#edf0ff" stroke="#536bd0"/><text x="360" y="40" fill="#25388f" font-weight="700">Input token representations</text><path d="M360 55 V75" stroke="#64718a" stroke-width="2"/><rect x="220" y="78" width="280" height="48" rx="8" fill="#e7f6f2" stroke="#329589"/><text x="360" y="98" fill="#17675e" font-weight="700">Multi-head self-attention</text><text x="360" y="115" fill="#52607e" font-size="10">tokens exchange contextual information</text><path d="M360 126 V148" stroke="#64718a" stroke-width="2"/><rect x="220" y="151" width="280" height="38" rx="8" fill="#f1f3f8" stroke="#9aa5ba"/><text x="360" y="175" fill="#34415a">Add &amp; normalization</text><path d="M360 189 V211" stroke="#64718a" stroke-width="2"/><rect x="220" y="214" width="280" height="48" rx="8" fill="#fff0dc" stroke="#d49b46"/><text x="360" y="234" fill="#88540f" font-weight="700">Feed-forward network</text><text x="360" y="251" fill="#52607e" font-size="10">nonlinear transformation per position</text><path d="M360 262 V284" stroke="#64718a" stroke-width="2"/><rect x="220" y="287" width="280" height="38" rx="8" fill="#f1f3f8" stroke="#9aa5ba"/><text x="360" y="311" fill="#34415a">Add &amp; normalization</text><path d="M360 325 V345" stroke="#64718a" stroke-width="2"/><text x="360" y="367" fill="#25388f" font-weight="700">Output representations</text></g><path d="M205 102 H180 V170 H218 M205 238 H180 V306 H218" fill="none" stroke="#536bd0" stroke-width="1.7" stroke-dasharray="4 4"/><text x="105" y="138" fill="#536bd0" font-size="11">residual</text><text x="105" y="276" fill="#536bd0" font-size="11">residual</text></svg><figcaption>One simplified transformer block. A full model stacks many blocks and adds task-specific output heads; encoder-only, decoder-only and encoder–decoder layouts differ.</figcaption></figure>
+<h3>19.3 Common transformer forms</h3>
+<ul><li><strong>Encoder-only:</strong> builds contextual representations of an input; useful for classification and retrieval-style representations.</li><li><strong>Decoder-only:</strong> predicts the next token using preceding context; common for generative language models.</li><li><strong>Encoder–decoder:</strong> encodes an input and generates an output conditioned on it; useful for sequence-to-sequence tasks such as translation.</li></ul>
+<p>Transformers are architectures, not a guarantee of intelligence or correctness. Their behaviour depends on training data, objective, scale, data quality, alignment, inference procedure and evaluation.</p>
+</section>
+
+<section id="llms">
+<div class="kicker">20 · Large-scale language modelling</div><h2>Large language models (LLMs)</h2>
+<p>An LLM is a language model with a large number of parameters, typically trained on very large text or mixed-modality corpora. Many modern LLMs use decoder-only transformers, although the term LLM describes a model category rather than one mandatory architecture.</p>
+<h3>20.1 Next-token prediction</h3>
+<p>In causal language modelling, the model learns to predict the next token given previous tokens. It estimates a conditional distribution:</p>
+<div class="equation">P(token<sub>t</sub> | token<sub>1</sub>, …, token<sub>t−1</sub>)</div>
+<p>During generation, a decoding algorithm selects tokens repeatedly, appending each chosen token to the context. Greedy decoding chooses the highest-probability token; sampling draws from a probability distribution; temperature and top-p/top-k filtering change the sampling behaviour. These controls affect diversity and reliability, not factual knowledge itself.</p>
+<h3>20.2 Pretraining and context</h3>
+<p>Pretraining exposes the model to broad patterns in data and adjusts its parameters to reduce the language-modelling objective. The context window limits how much input can be considered in one model call. A larger context allows more material to be supplied, but it does not guarantee that the model will attend equally well to every detail or remember information permanently.</p>
+<h3>20.3 What an LLM is not</h3>
+<p>An LLM is not automatically a live search engine, a database with guaranteed provenance, a deterministic calculator or a truth detector. Its output is generated from learned statistical structure and the supplied context. Tools, retrieval, constrained decoding, verification and careful system design can improve reliability for specific tasks.</p>
+</section>
+
+<section id="hallucinations">
+<div class="kicker">21 · Reliability and adaptation</div><h2>Hallucinations and fine-tuning</h2>
+<h3>21.1 Hallucinations</h3>
+<p>A hallucination is an output that is unsupported, fabricated or incorrect while being presented as if it were reliable. Language models optimize prediction and instruction-following objectives, not a universal truth objective. They may fill gaps with plausible-sounding continuations, confuse sources, miscalculate, or state outdated information.</p>
+<p>Risk reduction depends on the use case: retrieval from trusted sources, explicit citations, tool-based computation, asking the model to state uncertainty, structured outputs, independent verification and human review. Retrieval can ground an answer in supplied documents, but it does not guarantee the model will interpret those documents correctly.</p>
+<h3>21.2 Fine-tuning</h3>
+<p>Fine-tuning continues training from an existing pretrained model on a narrower dataset or objective. It can adapt style, format, domain behaviour or task performance. Fine-tuning does not automatically give a model current facts, guarantee that it will obey every instruction, or eliminate hallucinations. New facts may be better supplied through retrieval when they change often or need source traceability.</p>
+<p>Evaluation data must be separated from fine-tuning data. A robust fine-tuning project defines the intended task, representative examples, failure cases, baseline performance and acceptance criteria before training.</p>
+</section>
+
+<section id="rl">
+<div class="kicker">22 · Learning from interaction</div><h2>Reinforcement learning (RL)</h2>
+<p>In reinforcement learning, an agent interacts with an environment. It observes a state, takes an action, receives a reward and transitions to another state. The goal is to learn a policy—a rule for choosing actions—that maximizes expected cumulative reward.</p>
+<div class="equation">State → Policy → Action → Environment → Reward + next state</div>
+<p>Important concepts include:</p>
+<ul><li><strong>State:</strong> information describing the current situation.</li><li><strong>Action:</strong> a choice available to the agent.</li><li><strong>Reward:</strong> a numeric feedback signal.</li><li><strong>Policy:</strong> the strategy mapping states to actions or action probabilities.</li><li><strong>Value function:</strong> expected future return from a state (or state-action pair).</li><li><strong>Exploration vs exploitation:</strong> trying actions to learn versus choosing actions currently believed to be best.</li></ul>
+<p>RL differs from ordinary supervised learning because the correct action is not necessarily supplied for each state. Feedback may be delayed, and an action changes the future data the agent sees. RL is used in control, robotics, games, resource allocation and some post-training methods for generative models.</p>
+</section>
+
+<section id="rlhf">
+<div class="kicker">23 · Human preferences and reasoning behaviour</div><h2>RLHF and reasoning models</h2>
+<h3>23.1 RLHF</h3>
+<p>Reinforcement learning from human feedback (RLHF) uses human preferences to shape model behaviour. A common high-level pipeline is: start with a pretrained model; supervise it on demonstrations; collect human comparisons between candidate outputs; train a reward model to predict preferences; then optimize the language model against that learned reward, often with constraints designed to avoid excessive departure from the reference model.</p>
+<p>There are variations. Preference optimization methods such as DPO use preference data in a different optimization formulation and do not require the exact same explicit reward-model-plus-RL pipeline. “Alignment” covers a wider set of techniques than RLHF alone.</p>
+<h3>23.2 Reasoning models</h3>
+<p>Reasoning-oriented models are trained and/or prompted to perform multi-step problem solving more effectively. Approaches may use supervised examples of solutions, process or outcome rewards, reinforcement learning, search, tool use, verification, or additional inference-time computation. “Reasoning model” is a broad product/research label, not one single algorithm.</p>
+<p>Longer reasoning traces do not prove that a result is correct. Evaluation should measure final answer accuracy, robustness, calibration, tool correctness, resistance to misleading prompts, and the cost of extra inference. For high-stakes tasks, independent checks remain essential.</p>
+</section>
+
+<section id="generative">
+<div class="kicker">24 · Generating new content</div><h2>GANs and diffusion models</h2>
+<h3>24.1 Generative adversarial networks (GANs)</h3>
+<p>A GAN contains two networks trained in competition: a generator creates synthetic samples; a discriminator tries to distinguish generated samples from real training data. The generator learns to produce samples that fool the discriminator. GANs have produced realistic images and have influenced generative modelling, though training can be unstable and may suffer from mode collapse, where the generator produces limited variety.</p>
+<h3>24.2 Diffusion models</h3>
+<p>Diffusion models learn to generate samples by reversing a gradual corruption process. In a forward process, noise is added to training data across steps. A neural network learns to estimate the noise or denoising direction, and generation starts from noise and iteratively transforms it into a sample.</p>
+<p>Text-to-image systems often condition the denoising process on text representations. Diffusion models can generate images, audio, video and other structured outputs. Their quality depends on data, architecture, conditioning, training and sampling. They may require many iterative steps, so sampling speed and memory are active engineering concerns.</p>
+<div class="connect"><strong>Connections:</strong> probability distributions → generative modelling; neural networks → generator/denoiser; embeddings and attention → conditioning on text; GPUs → costly training and sampling.</div>
+</section>
+
+<section id="multimodal">
+<div class="kicker">25 · Beyond text</div><h2>AI voice and multimodal models</h2>
+<p>A modality is a type of information, such as text, image, audio, video or sensor data. A multimodal model can process or generate more than one modality, sometimes jointly. The challenge is to represent different data types, align them, and learn useful relationships across them.</p>
+<h3>Voice systems</h3>
+<p>A voice assistant may combine speech recognition (audio → text), language understanding or an LLM, dialogue/state management, and speech synthesis (text → audio). Newer systems can process audio more directly and produce speech with lower latency, but the system still has to handle turn-taking, interruptions, background noise, identity/privacy and errors.</p>
+<h3>Multimodal learning</h3>
+<p>Images may be represented as patches or visual features; audio as waveforms, spectrograms or learned audio tokens; video as sequences of frames plus timing; text as token sequences. A shared embedding space or cross-attention can link them. Multimodal competence must be evaluated per task: a model that describes images well may still misread small text, miss spatial details or make mistakes about timing.</p>
+</section>
+
+<section id="efficiency">
+<div class="kicker">26 · Making models cheaper and more deployable</div><h2>Quantization, distillation and LoRA</h2>
+<h3>26.1 Quantization</h3>
+<p>Quantization represents weights and sometimes activations with lower-precision numbers, such as 8-bit or 4-bit values rather than 32-bit floating point. This can reduce memory and speed up inference on supported hardware. Quantization introduces approximation error, so the resulting model must be evaluated for quality and stability on the intended tasks.</p>
+<h3>26.2 Knowledge distillation</h3>
+<p>Distillation trains a smaller student model to imitate a larger teacher model. The student may learn from the teacher's output probabilities (soft targets), intermediate representations or generated examples. The aim is to retain useful behaviour with fewer parameters, lower latency or reduced serving cost. A student cannot necessarily preserve every capability of its teacher.</p>
+<h3>26.3 LoRA and parameter-efficient fine-tuning</h3>
+<p>Low-Rank Adaptation (LoRA) freezes most pretrained weights and learns small low-rank update matrices for selected layers. Instead of updating an entire massive weight matrix, the adaptation is represented as a product of smaller matrices. This reduces trainable parameters and memory requirements. LoRA is one member of the broader parameter-efficient fine-tuning (PEFT) family.</p>
+<div class="connect"><strong>Connections:</strong> linear algebra → low-rank matrix factorization; numerical representation → quantization; optimization → student imitation and adapter training; systems engineering → memory, throughput and deployment cost.</div>
+</section>
+
+<section id="rag-agents">
+<div class="kicker">27 · Connecting models to external knowledge and tools</div><h2>RAG and AI agents</h2>
+<h3>27.1 Retrieval-augmented generation (RAG)</h3>
+<p>RAG combines retrieval with generation. Before answering, a system searches an external knowledge source—often a document collection or database—and supplies relevant retrieved passages to a language model. This can make answers more grounded in private, domain-specific or frequently changing information.</p>
+<figure class="diagram"><svg viewBox="0 0 820 260" role="img" aria-label="Retrieval augmented generation pipeline"><defs><marker id="ragarr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#536bd0" stroke-width="1.5"/></marker></defs><g text-anchor="middle" font-size="12"><rect x="15" y="93" width="120" height="58" rx="9" fill="#edf0ff" stroke="#536bd0"/><text x="75" y="118" font-weight="700" fill="#27388f">User question</text><text x="75" y="136" fill="#52607e" font-size="10">query</text><rect x="180" y="93" width="130" height="58" rx="9" fill="#e7f6f2" stroke="#329589"/><text x="245" y="118" font-weight="700" fill="#17675e">Embed / search</text><text x="245" y="136" fill="#52607e" font-size="10">retrieve candidates</text><rect x="355" y="18" width="145" height="60" rx="9" fill="#fff1dc" stroke="#d49b46"/><text x="427" y="43" font-weight="700" fill="#88530f">Document store</text><text x="427" y="61" fill="#52607e" font-size="10">chunks + metadata</text><rect x="355" y="168" width="145" height="58" rx="9" fill="#edf0ff" stroke="#536bd0"/><text x="427" y="192" font-weight="700" fill="#27388f">Rerank / filter</text><text x="427" y="210" fill="#52607e" font-size="10">select useful context</text><rect x="550" y="93" width="120" height="58" rx="9" fill="#edf0ff" stroke="#536bd0"/><text x="610" y="118" font-weight="700" fill="#27388f">LLM prompt</text><text x="610" y="136" fill="#52607e" font-size="10">question + context</text><rect x="710" y="93" width="100" height="58" rx="9" fill="#e7f6f2" stroke="#329589"/><text x="760" y="118" font-weight="700" fill="#17675e">Answer</text><text x="760" y="136" fill="#52607e" font-size="10">with sources</text></g><g stroke="#536bd0" stroke-width="2" fill="none" marker-end="url(#ragarr)"><path d="M135 122 H173"/><path d="M310 122 H347"/><path d="M427 78 V160"/><path d="M500 197 H525 V151 H543"/><path d="M670 122 H703"/></g></svg><figcaption>Typical RAG pattern. Real systems add chunking, metadata filters, access control, deduplication, source tracking, evaluation and logging.</figcaption></figure>
+<p>A typical RAG pipeline: parse documents → split into chunks → create embeddings → index chunks → retrieve candidates for a query → optionally rerank → place selected context into the prompt → generate an answer → show citations or references.</p>
+<p>RAG is not the same as fine-tuning. RAG supplies external context at inference time; fine-tuning changes model parameters. RAG is often better for frequently changing facts and traceable sources. Fine-tuning is often better for persistent behaviour, style or task adaptation. They can be combined.</p>
+<h4>Common RAG failure modes</h4>
+<ul><li>Bad parsing or chunk boundaries omit important context.</li><li>Embeddings retrieve semantically similar but factually irrelevant passages.</li><li>The correct document is absent, stale or inaccessible.</li><li>The model ignores or misinterprets retrieved evidence.</li><li>Prompt injection inside retrieved documents attempts to influence the model.</li><li>Citations are attached to claims they do not actually support.</li></ul>
+<h3>27.2 AI agents</h3>
+<p>An AI agent is a system that uses a model to pursue a goal through a loop of observation, planning or decision, action and feedback. Actions may include calling APIs, querying a database, running code, searching documents or interacting with business software. The model is one component; tools, permissions, state, orchestration, memory, validation and logging make up the surrounding system.</p>
+<p>Not every chatbot is an agent. A system that only generates a response is not necessarily acting in an external environment. A tool-using assistant may be agentic to some degree, depending on how much autonomy and multi-step control it has.</p>
+<h4>Designing reliable agents</h4>
+<ul><li>Give each tool a narrow, documented purpose and validate its inputs.</li><li>Use least-privilege permissions; separate read actions from irreversible writes.</li><li>Require user approval for consequential actions such as payments, deletion or sending messages.</li><li>Limit steps, time, cost and retries; detect loops.</li><li>Keep audit logs and make tool results inspectable.</li><li>Test adversarial inputs, prompt injection, failure recovery and uncertain outcomes.</li></ul>
+<div class="callout warning"><strong>Important security connection:</strong> retrieved text and tool output are data, not trusted instructions. Agents can turn a language-model mistake into an external action. This makes access control, confirmation, sandboxing and monitoring part of AI engineering—not optional extras.</div>
+</section>
+
+<section id="connections">
+<div class="kicker">28 · The dependency map</div><h2>How the concepts connect to one another</h2>
+<p class="lead">This is the most useful way to remember the subject: concepts are not isolated chapters. Each idea supplies a tool, assumption or component that another idea uses.</p>
+<div class="table-wrap"><table><thead><tr><th>Learn this</th><th>It leads into / supports</th><th>Why the connection matters</th></tr></thead><tbody>
+<tr><td>Arrays, vectors, matrices, tensors</td><td>Linear algebra, datasets, embeddings, neural-network computation</td><td>All model inputs and learned parameters need numerical representations.</td></tr>
+<tr><td>Dot products and matrix multiplication</td><td>Linear regression, dense layers, attention, similarity search</td><td>Weighted combinations and similarity scores are core operations.</td></tr>
+<tr><td>Norms and distance</td><td>KNN, clustering, nearest-neighbour retrieval</td><td>These methods define similarity geometrically.</td></tr>
+<tr><td>Probability and likelihood</td><td>Classification, cross-entropy, language modelling, generative AI</td><td>Models often learn or output probability distributions.</td></tr>
+<tr><td>Derivatives and chain rule</td><td>Gradients, backpropagation, differentiable programming</td><td>They calculate how parameters affect loss.</td></tr>
+<tr><td>Optimization</td><td>Gradient descent, SGD, Adam, fine-tuning</td><td>It turns calculated gradients into parameter updates.</td></tr>
+<tr><td>Statistics and data splitting</td><td>Evaluation, generalization, research methodology</td><td>They help determine whether performance is real or an artefact.</td></tr>
+<tr><td>Eigenvectors and SVD</td><td>PCA, dimensionality reduction, low-rank methods, LoRA</td><td>They reveal structure and efficient representations in matrices.</td></tr>
+<tr><td>Tokenization and embeddings</td><td>Transformers, LLMs, semantic search, RAG</td><td>They convert symbolic language into numeric sequences and vectors.</td></tr>
+<tr><td>Attention and transformers</td><td>LLMs, multimodal models, modern sequence modelling</td><td>Attention lets representations incorporate information from other positions.</td></tr>
+<tr><td>Retrieval and tool interfaces</td><td>RAG, agents, enterprise AI systems</td><td>They connect a model's generated output to external knowledge and actions.</td></tr>
+<tr><td>Systems and numerical computing</td><td>GPUs, quantization, distributed training, model serving</td><td>A model must be computationally feasible and reliable in deployment.</td></tr>
+</tbody></table></div>
+<h3>One compact mental model</h3>
+<div class="callout green"><strong>Representation</strong> (data structures + linear algebra) tells the computer what information looks like. <strong>Model</strong> (statistics + architecture) defines the function that transforms it. <strong>Objective</strong> (loss + probability) defines what counts as a good output. <strong>Learning</strong> (calculus + optimization) adjusts parameters. <strong>Evaluation</strong> (statistics + experimental design) tests whether the pattern generalizes. <strong>Engineering</strong> (systems + security) makes it useful outside a notebook.</div>
+</section>
+
+<section id="worked">
+<div class="kicker">29 · Putting the foundations together</div><h2>Worked example: predicting a house price</h2>
+<p>This small example connects data structures, linear algebra, loss, calculus and optimization without needing a neural network.</p>
+<h3>Step 1: Represent one example</h3>
+<p>Suppose each house has two features: floor area in square metres and number of bedrooms. One example is <span class="mono">x = [70, 3]</span>, with target price <span class="mono">y = 210,000</span>. A dataset of many houses forms matrix X; their prices form vector y.</p>
+<h3>Step 2: Choose a model</h3>
+<p>Use <span class="mono">ŷ = w₁x₁ + w₂x₂ + b</span>. The learned parameters determine how much the model weights area and bedroom count.</p>
+<h3>Step 3: Make a prediction</h3>
+<p>For the illustration, choose current parameters <span class="mono">w₁ = 2,000</span>, <span class="mono">w₂ = 10,000</span>, <span class="mono">b = 20,000</span>. For [70, 3], the prediction is 70×2,000 + 3×10,000 + 20,000 = 190,000.</p>
+<h3>Step 4: Measure the error</h3>
+<p>The residual is prediction minus target = 190,000 − 210,000 = −20,000. With squared error, the loss for this example is (−20,000)² = 400,000,000. In a real training set, the objective averages losses across many examples (and may include a regularization term).</p>
+<h3>Step 5: Use calculus to update parameters</h3>
+<p>For one example and squared error <span class="mono">L = (ŷ − y)²</span>, the chain rule gives:</p>
+<div class="equation">∂L/∂w₁ = 2(ŷ − y)x₁ &nbsp;&nbsp; and &nbsp;&nbsp; ∂L/∂w₂ = 2(ŷ − y)x₂</div>
+<p>Because the residual is negative and both features are positive, both derivatives are negative. A gradient-descent update subtracts a negative quantity, increasing these weights. That change raises the prediction and, for this example at this point, reduces the squared error. The learning rate controls the size of the update.</p>
+<h3>Step 6: Ask whether the model learned anything useful</h3>
+<p>Training loss alone cannot answer that. Evaluate on houses kept out of training. Compare with a baseline, inspect errors by location and price range, check for leakage, and test whether the evaluation data resembles the houses the model will encounter in production.</p>
+<div class="callout"><strong>What this example teaches:</strong> vectors represent houses; matrices organize many houses; a dot product creates a prediction; loss quantifies mismatch; derivatives measure parameter sensitivity; gradient descent updates parameters; test data assesses generalization. The same chain of ideas underlies much more complex neural networks.</div>
+</section>
+
+<section id="roadmap">
+<div class="kicker">30 · A sensible order of study</div><h2>Study roadmap: from foundations to modern AI</h2>
+<p class="lead">You do not need to master every branch before building anything. Learn the foundations well enough to understand what your code is doing, then alternate theory with implementation.</p>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Study</th><th>Evidence that you understand it</th></tr></thead><tbody>
+<tr><td>1. Programming & data</td><td>Python, NumPy, dataframes, plotting, arrays, functions, complexity, data cleaning.</td><td>Load a dataset, inspect it, clean it, split it and explain each feature's meaning.</td></tr>
+<tr><td>2. Mathematics</td><td>Vectors, matrices, dot products, derivatives, chain rule, probability, statistics.</td><td>Derive a linear model's prediction and gradient; explain why scaling changes distance.</td></tr>
+<tr><td>3. Classical ML</td><td>Regression, logistic regression, losses, metrics, KNN, trees, ensembles, clustering, PCA.</td><td>Train baselines, compare models on held-out data and explain metric trade-offs.</td></tr>
+<tr><td>4. Deep learning</td><td>Neural networks, activations, backpropagation, optimizers, regularization, CNNs.</td><td>Implement a small network and explain the forward and backward passes.</td></tr>
+<tr><td>5. Sequence models & LLMs</td><td>Tokenization, embeddings, RNN concepts, attention, transformers, language modelling.</td><td>Trace tokens through an embedding and transformer; explain next-token prediction.</td></tr>
+<tr><td>6. Generative & alignment methods</td><td>Fine-tuning, preference learning, RL, diffusion, GANs, multimodality.</td><td>Compare pretraining, fine-tuning, RAG and preference optimization accurately.</td></tr>
+<tr><td>7. AI engineering</td><td>Evaluation, serving, monitoring, quantization, LoRA, retrieval, agents, security.</td><td>Build a small end-to-end system with tests, source-grounded answers and safe tool limits.</td></tr>
+<tr><td>8. Research practice</td><td>Literature review, reproducibility, baselines, ablations, statistics, error analysis.</td><td>Form a narrow research question and design an experiment that could disprove your hypothesis.</td></tr>
+</tbody></table></div>
+<h3>How to study a concept properly</h3>
+<ol><li><strong>Define it:</strong> explain the concept in your own words without copying a definition.</li><li><strong>Derive it:</strong> understand the central equation and what every symbol means.</li><li><strong>Visualize it:</strong> draw the data flow, geometry or computation graph.</li><li><strong>Implement it:</strong> build a tiny version from scratch, then use a library.</li><li><strong>Break it:</strong> test edge cases, wrong assumptions, poor data and failure modes.</li><li><strong>Evaluate it:</strong> compare against a baseline and use held-out data.</li></ol>
+</section>
+
+<section id="projects">
+<div class="kicker">31 · Practice and research habits</div><h2>Projects that connect the topics</h2>
+<div class="grid2">
+<div class="card"><h3>Project A · Linear regression from scratch</h3><p>Use a small tabular dataset. Represent it as X and y, implement predictions, MSE and gradient descent with NumPy. Plot loss over iterations and compare your coefficients with a library implementation.</p><p class="small"><strong>Learn:</strong> vectors, matrices, calculus, loss, optimization, scaling.</p></div>
+<div class="card"><h3>Project B · Classification evaluation lab</h3><p>Train a spam or anomaly classifier. Change the decision threshold and compare accuracy, precision, recall, F1 and a precision-recall curve. Explain which errors matter most.</p><p class="small"><strong>Learn:</strong> probability, supervised learning, confusion matrices, threshold selection.</p></div>
+<div class="card"><h3>Project C · Compare models on tabular data</h3><p>Compare logistic/linear models, a decision tree, random forest and gradient boosting with identical splits. Add cross-validation and error analysis.</p><p class="small"><strong>Learn:</strong> baselines, bias/variance, ensembles, experimental design.</p></div>
+<div class="card"><h3>Project D · Tiny neural network</h3><p>Build a two-layer network for a simple classification task. Inspect tensor shapes, implement a forward pass, calculate gradients and compare with automatic differentiation.</p><p class="small"><strong>Learn:</strong> tensors, activations, chain rule, backprop, optimizers.</p></div>
+<div class="card"><h3>Project E · Semantic search</h3><p>Embed a small collection of documents, index vectors, retrieve nearest passages and evaluate whether the retrieved evidence supports a query.</p><p class="small"><strong>Learn:</strong> embeddings, vector geometry, retrieval, ranking, RAG evaluation.</p></div>
+<div class="card"><h3>Project F · Source-grounded RAG assistant</h3><p>Build a small assistant over a set of technical documents. Require citations, add unanswerable questions, test prompt injection and measure retrieval and answer quality separately.</p><p class="small"><strong>Learn:</strong> LLMs, chunking, retrieval, evaluation, security and system design.</p></div>
+</div>
+<h3>Research mindset</h3>
+<p>A research contribution does not have to be a brand-new neural-network architecture. It can be a carefully measured failure mode, a new evaluation protocol, a reproducible comparison, a dataset audit, an efficiency improvement or an explanation of when an existing method breaks. The key is a precise question, a fair baseline, transparent methods and evidence that supports the conclusion.</p>
+</section>
+
+<section id="glossary">
+<div class="kicker">32 · Quick reference</div><h2>Glossary</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Algorithm</td><td>A defined procedure for solving a problem or carrying out a computation.</td></tr>
+<tr><td>Architecture</td><td>The structural design of a model: layers, connections and computational modules.</td></tr>
+<tr><td>Batch / mini-batch</td><td>A subset of examples processed together in one training step.</td></tr>
+<tr><td>Embedding</td><td>A learned vector representation of an item such as a token or document.</td></tr>
+<tr><td>Epoch</td><td>One full pass through the training dataset.</td></tr>
+<tr><td>Feature</td><td>An input variable or measurable property provided to a model.</td></tr>
+<tr><td>Generalization</td><td>Performance on new examples from the intended target setting.</td></tr>
+<tr><td>Gradient</td><td>Vector of partial derivatives of a scalar function with respect to parameters.</td></tr>
+<tr><td>Inference</td><td>Using a trained model to produce predictions or outputs.</td></tr>
+<tr><td>Label / target</td><td>The desired output used as a teaching signal in supervised learning.</td></tr>
+<tr><td>Latent representation</td><td>An internal learned representation not directly specified as a human-readable feature.</td></tr>
+<tr><td>Loss</td><td>A numeric measure of prediction error or mismatch used during training.</td></tr>
+<tr><td>Model parameter</td><td>A value learned during training, such as a weight or bias.</td></tr>
+<tr><td>Hyperparameter</td><td>A training or model setting not ordinarily fitted as a model parameter.</td></tr>
+<tr><td>Overfitting</td><td>Learning training-specific patterns that do not transfer well to new data.</td></tr>
+<tr><td>Pretraining</td><td>Initial broad training before adaptation to a specific task or preference.</td></tr>
+<tr><td>Regularization</td><td>Methods that constrain learning or model complexity to improve generalization.</td></tr>
+<tr><td>Tensor</td><td>A multidimensional numerical array; in ML it is the standard data container for computation.</td></tr>
+<tr><td>Token</td><td>A unit produced by a tokenizer and represented by an integer ID.</td></tr>
+<tr><td>Training</td><td>Fitting model parameters using data and an optimization procedure.</td></tr>
+<tr><td>Validation</td><td>Evaluation used during development and model selection.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="references">
+<div class="kicker">33 · Continue learning</div><h2>Reliable resources and what to use them for</h2>
+<p>The guide above is a conceptual map. These resources provide more formal treatments, exercises and implementation details. Follow the links for the full materials; they are external and may be updated by their maintainers.</p>
+<div class="card"><h3><a href="https://cs229.stanford.edu/" target="_blank" rel="noopener">Stanford CS229 — Machine Learning</a></h3><p>University-level machine learning: supervised learning, generalization, kernels, unsupervised learning and more. Use it when you want mathematical depth beyond short introductions.</p></div>
+<div class="card"><h3><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google — Machine Learning Crash Course</a></h3><p>Structured modules on regression, classification, datasets, evaluation, neural networks and practical ML concepts. Useful for building intuition and checking terminology.</p></div>
+<div class="card"><h3><a href="https://d2l.ai/" target="_blank" rel="noopener">Dive into Deep Learning</a></h3><p>A free, interactive textbook combining mathematics, intuition and code. Particularly useful for linear models, multilayer perceptrons, CNNs, sequence models and transformers.</p></div>
+<div class="card"><h3><a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Deep Learning — Goodfellow, Bengio and Courville</a></h3><p>A classic reference for mathematical foundations, optimization, regularization, convolutional networks and sequence modelling. Best approached after basic calculus, linear algebra and probability.</p></div>
+<div class="card"><h3><a href="https://docs.pytorch.org/tutorials/" target="_blank" rel="noopener">PyTorch Tutorials</a></h3><p>Practical tensor operations, autograd, model training and implementation. The autograd tutorials show how computation graphs and gradient calculations support backpropagation.</p></div>
+<div class="card"><h3><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face Learn</a></h3><p>Hands-on learning paths for transformers, datasets, tokenizers, fine-tuning and modern open-model tooling.</p></div>
+<div class="callout green"><strong>Suggested rule:</strong> use one main resource at a time. Read a section, solve exercises, implement the concept, and write a one-page explanation in your own words. More tabs do not automatically mean more understanding.</div>
+</section>
+
+<footer class="footer"><strong>The AI & Machine Learning Learning Atlas</strong><p>Created as a study companion to the chapter list supplied with the video. The video chapter list establishes the topic sequence; the explanations, mathematical links and study suggestions in this guide are expanded teaching material.</p><p>Educational use only. In real systems, model choice and evaluation depend on the dataset, task, deployment environment and consequences of errors. No single model or metric is best for every problem.</p><a class="toplink" href="#top">↑ Back to the beginning</a></footer>
+</div></main></div>
+<script>
+const sidebar=document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click',()=>sidebar.classList.toggle('open'));
+const search=document.getElementById('searchBox');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('.nav a').forEach(a=>{a.classList.toggle('hide',q && !a.textContent.toLowerCase().includes(q));});});
+const links=[...document.querySelectorAll('.nav a')];
+const sections=[...document.querySelectorAll('main section[id]')];
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}})},{rootMargin:'-15% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
