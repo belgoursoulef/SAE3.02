@@ -1,4 +1,3 @@
-<img width="4608" height="9080" alt="belgoursoulef-sae3 02-diagram" src="https://github.com/user-attachments/assets/4701d17f-bb2a-4167-a9fa-75270bf9dea4" />
 # DocSearch Multi-Format & Live Web Search Engine
 
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/belgoursoulef/sae3.02?utm_source=readme&utm_medium=badge)
